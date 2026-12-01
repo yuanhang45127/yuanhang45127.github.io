@@ -75,6 +75,7 @@ const research = (await getCollection('research')).sort((a, b) => a.data.order -
           title={zh ? e.data.title : e.data.titleEn}
           period={e.data.period}
           detail={zh ? e.data.detail : e.data.detailEn}
+          highlights={zh ? e.data.highlights : e.data.highlightsEn}
         />
       ))}
 
