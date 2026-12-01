@@ -49,6 +49,7 @@ const projects = defineCollection({
     highlights: z.array(z.string()),
     highlightsEn: z.array(z.string()),
     link: z.string().optional(),
+    kind: z.enum(['indie', 'contest']).default('indie'),
     order: z.number(),
   }),
 });

@@ -94,6 +94,17 @@ h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.35; color: var(--text
 .triptych p { margin: 0; color: var(--muted); font-size: 14px; }
 .triptych .go { display: inline-block; margin-top: 12px; font-size: 14px; color: var(--accent); }
 
+/* ===== 首页竞赛获奖条 ===== */
+.awards-strip {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+  padding: 20px 0 56px;
+}
+.awards-strip strong { color: var(--text); font-weight: 600; margin-right: 8px; }
+.awards-strip a { margin-left: 8px; white-space: nowrap; }
+
 /* ===== 页内小节 ===== */
 main.page { padding: 48px 0 64px; }
 .page-title { font-size: 32px; margin: 0 0 8px; }

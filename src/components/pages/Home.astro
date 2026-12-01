@@ -11,6 +11,7 @@ const { lang, alternatePath } = Astro.props;
 const t = ui[lang];
 const base = import.meta.env.BASE_URL;
 const prefix = lang === 'en' ? 'en/' : '';
+const zh = lang === 'zh';
 const name = lang === 'zh' ? profile.nameZh : profile.nameEn;
 const otherName = lang === 'zh' ? profile.nameEn : profile.nameZh;
 
@@ -55,6 +56,15 @@ const cards = lang === 'zh'
           <span class="go">{c.go}</span>
         </a>
       ))}
+    </section>
+    <section class="container">
+      <p class="awards-strip">
+        <strong>{zh ? '竞赛获奖' : 'Contest awards'}</strong>
+        {zh
+          ? '全国大学生电子设计竞赛省级一等奖（2020）· 蓝桥杯电子组省级一等奖（2021）· 省级“互联网 +”大赛二等奖（2020）'
+          : 'NUEDC First Prize, Provincial (2020) · Lanqiao Cup First Prize, Provincial (2021) · "Internet+" Contest Second Prize, Provincial (2020)'}
+        <a href={`${base}${prefix}cv/`}>{t['home.awardsLink']}</a>
+      </p>
     </section>
   </main>
 </Base>

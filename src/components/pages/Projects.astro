@@ -12,13 +12,15 @@ const { lang, alternatePath } = Astro.props;
 const t = ui[lang];
 const zh = lang === 'zh';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const indie = all.filter((p) => p.data.kind === 'indie');
+const contest = all.filter((p) => p.data.kind === 'contest');
 ---
 
 <Base
   lang={lang}
-  title={zh ? `独立项目 · ${profile.nameZh}` : `Side Projects · ${profile.nameEn}`}
-  description={zh ? '独立项目：Paper Atlas 论文日报、拼豆统计 PinDou、光伏清洗机器人主控固件 PV-Ctrl V1。' : 'Side projects: Paper Atlas daily arXiv digest, PinDou, PV-Ctrl V1 firmware for a PV-cleaning robot.'}
+  title={`${t['section.projects']} · ${zh ? profile.nameZh : profile.nameEn}`}
+  description={zh ? '项目：独立项目 Paper Atlas 论文日报、拼豆统计 PinDou、光伏清洗机器人主控固件，以及本科阶段的竞赛项目。' : 'Projects: side projects (Paper Atlas, PinDou, PV-cleaning robot firmware) and undergraduate contest projects.'}
   active="projects"
   {alternatePath}
 >
@@ -27,11 +29,12 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       <h1 class="page-title">{t['section.projects']}</h1>
       <p class="page-desc">
         {zh
-          ? '业余时间做的产品和小工具：从微信小程序到 STM32 固件，长期运行在自己的服务器上。'
-          : 'Products and tools built in my spare time — from a WeChat Mini-Program to STM32 firmware — running long-term on my own servers.'}
+          ? '业余时间做的产品和小工具，以及本科阶段获省级奖项的竞赛项目。'
+          : 'Products and tools built in my spare time, plus provincial-award-winning contest projects from my undergraduate years.'}
       </p>
 
-      {projects.map((p) => (
+      <h2 class="section-label">{t['section.projectsIndie']}</h2>
+      {indie.map((p) => (
         <article class="project">
           <h2>{zh ? p.data.title : p.data.titleEn}</h2>
           <p class="tagline">{zh ? p.data.tagline : p.data.taglineEn}</p>
@@ -52,6 +55,33 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           </div>
         </article>
       ))}
+
+      {contest.length > 0 && (
+        <>
+          <h2 class="section-label">{t['section.projectsContest']}</h2>
+          {contest.map((p) => (
+            <article class="project">
+              <h2>{zh ? p.data.title : p.data.titleEn}</h2>
+              <p class="tagline">{zh ? p.data.tagline : p.data.taglineEn}</p>
+              <p class="meta">
+                {zh ? p.data.scope : p.data.scopeEn} · {p.data.period}
+                {p.data.link && (
+                  <>
+                    {' · '}
+                    <a href={p.data.link}>{p.data.link.replace(/^https?:\/\//, '')} →</a>
+                  </>
+                )}
+              </p>
+              <ul>
+                {(zh ? p.data.highlights : p.data.highlightsEn).map((h) => <li>{h}</li>)}
+              </ul>
+              <div class="pills">
+                {p.data.stack.map((s) => <span class="pill">{s}</span>)}
+              </div>
+            </article>
+          ))}
+        </>
+      )}
     </div>
   </main>
 </Base>
