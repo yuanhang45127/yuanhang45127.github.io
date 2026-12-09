@@ -132,15 +132,6 @@ main.page { padding: 48px 0 64px; }
 .entry li { margin: 4px 0; }
 .entry .detail { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
 
-/* ===== 申博方向条 ===== */
-.phd-strip {
-  background: var(--paper);
-  border-left: 3px solid var(--accent);
-  padding: 14px 18px;
-  font-family: var(--serif);
-  font-size: 16px;
-}
-
 /* ===== 项目页 ===== */
 .project {
   border: 1px solid var(--line);

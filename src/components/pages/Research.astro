@@ -34,8 +34,6 @@ const undergrad = entries.filter((e) => e.data.category === 'undergrad');
           : "Master's research on ionospheric spatiotemporal data mining, deployed into operational use at the China Meteorological Administration; undergraduate work on LiDAR point cloud perception for rail transit."}
       </p>
 
-      <p class="phd-strip">{zh ? profile.phdDirectionZh : profile.phdDirectionEn}</p>
-
       <h2 class="section-label">{zh ? '硕士课题' : "Master's Research"}</h2>
       {master.map((e) => (
         <Entry
