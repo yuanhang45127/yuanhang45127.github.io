@@ -19,7 +19,7 @@ npm run build    # 产物在 dist/
 - `src/content/research/` — 科研经历（`category: master | undergrad` 控制分组，`order` 控制排序）
 - `src/content/experience/` — 工作（`kind: work`）、教育（`kind: education`）、获奖（`kind: award`）、技能（`kind: skill`）
 - `src/content/projects/` — 独立项目
-- 首页简介、联系方式、申博方向：`src/config.ts`
+- 首页简介、联系方式：`src/config.ts`
 - 导航、按钮等界面文字：`src/i18n/ui.ts`
 
 改完 `git push`，GitHub Actions 自动构建部署，约 1 分钟上线。
