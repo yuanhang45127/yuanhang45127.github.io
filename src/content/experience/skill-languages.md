@@ -4,7 +4,7 @@ titleEn: Programming Languages
 kind: skill
 order: 1
 highlights:
-  - Python、C、Java、MATLAB
+  - Python、C、Java、TypeScript、MATLAB
 highlightsEn:
-  - Python, C, Java, MATLAB
+  - Python, C, Java, TypeScript, MATLAB
 ---

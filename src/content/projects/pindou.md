@@ -7,7 +7,7 @@ scopeEn: Solo side project · running on a personal server
 tagline: 拼豆爱好者的色卡库存、作品用色与图纸识别工具（微信小程序 + 网页版）
 taglineEn: Inventory, artwork color tracking, and pattern recognition for perler-bead hobbyists (WeChat Mini-Program + web)
 stack: ['微信小程序原生', 'Flask', 'SQLite', 'JWT', 'OCR', 'OpenCV', 'Lab 色差匹配']
-order: 1
+order: 3
 highlights:
   - MARD 221 标准色卡库存、作品用色与扣豆流水管理
   - 淘宝订单截图 OCR 自动入库：连通域定位 + 多阈值变体投票识别

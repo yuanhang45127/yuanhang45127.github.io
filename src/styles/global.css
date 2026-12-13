@@ -131,6 +131,9 @@ main.page { padding: 48px 0 64px; }
 .entry ul { margin: 8px 0 0; padding-left: 20px; }
 .entry li { margin: 4px 0; }
 .entry .detail { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+.entry-stack { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.entry-stack .pills { margin: 0; }
+.stack-label { color: var(--muted); font-size: 13px; }
 
 /* ===== 项目页 ===== */
 .project {

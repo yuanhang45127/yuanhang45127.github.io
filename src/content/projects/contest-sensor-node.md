@@ -8,7 +8,7 @@ tagline: 可穿戴无线传感器节点，实时采集体温、心率、运动�
 taglineEn: A wearable wireless sensor node acquiring body temperature, heart rate, steps, and exercise distance in real time
 stack: ['C', 'LMT70 温度传感', '嵌入式硬件']
 kind: contest
-order: 4
+order: 5
 highlights:
   - 全国大学生电子设计竞赛赛题：设计可穿戴无线传感器节点，实现体温、心率、运动步数与运动距离的实时采集
   - 作为项目负责人，负责体温读取（LMT70）与运动计步功能的软硬件实现，以及技术文档撰写与答辩

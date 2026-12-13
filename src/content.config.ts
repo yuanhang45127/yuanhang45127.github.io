@@ -29,6 +29,7 @@ const experience = defineCollection({
     orgEn: z.string().optional(),
     detail: z.string().optional(),
     detailEn: z.string().optional(),
+    stack: z.array(z.string()).default([]),
     highlights: z.array(z.string()).default([]),
     highlightsEn: z.array(z.string()).default([]),
     order: z.number(),

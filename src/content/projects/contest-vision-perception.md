@@ -8,7 +8,7 @@ tagline: 车路协同场景下的激光雷达环境感知技术探索，以大�
 taglineEn: Exploring LiDAR environment perception for cooperative autonomous driving, based on our innovation-program project
 stack: ['激光雷达点云', '环境感知']
 kind: contest
-order: 5
+order: 6
 highlights:
   - 以大学生创新创业训练计划项目成果参加省级“互联网 +”大学生创新创业大赛，担任项目负责人
   - 负责项目计划书撰写、路演材料准备与现场答辩

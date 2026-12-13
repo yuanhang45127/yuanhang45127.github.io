@@ -5,8 +5,10 @@ interface Props {
   meta?: string;
   highlights?: string[];
   detail?: string;
+  stack?: string[];
+  stackLabel?: string;
 }
-const { title, period, meta, highlights = [], detail } = Astro.props;
+const { title, period, meta, highlights = [], detail, stack = [], stackLabel } = Astro.props;
 ---
 
 <div class="entry">
@@ -20,5 +22,13 @@ const { title, period, meta, highlights = [], detail } = Astro.props;
     <ul>
       {highlights.map((h) => <li>{h}</li>)}
     </ul>
+  )}
+  {stack.length > 0 && (
+    <div class="entry-stack">
+      {stackLabel && <span class="stack-label">{stackLabel}</span>}
+      <div class="pills">
+        {stack.map((s) => <span class="pill">{s}</span>)}
+      </div>
+    </div>
   )}
 </div>
