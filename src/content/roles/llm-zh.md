@@ -9,13 +9,6 @@ focus:
   - 'SCI Q2 一作'
 ---
 
-## 核心能力
-
-- **RAG 与检索**：生产环境 Embedding 入库、Milvus 向量检索、混合检索、向量聚类与评测。
-- **Agent 工具调用**：Function Calling / MCP 工程化落地；70 个工具的 AI 知识库（5 个 MCP Server）；多 Provider 流式协议统一为单一 SSE。
-- **大模型微调与评测**：Qwen2.5-7B QLoRA、DPO、LawBench / 检索 / 引用忠实性评测 harness（在研）；vLLM 量化部署。
-- **时空建模与数据工程**：PyTorch / TensorFlow；ConvLSTM、SegED、GAT、TCN；一作 SCI Q2，多源数据工程与业务化落地；Java / Spring + Python / FastAPI 全栈；发明专利 1 项；法学双学位。
-
 ## 工作经历
 
 **软件开发工程师（Java / 大模型应用）｜中国电子科技集团公司第二十八研究所（南京）｜2025.07 – 至今**
@@ -23,6 +16,13 @@ focus:
 - **RAG 知识问答**：负责文档向量化与 Embedding 入库，构建 Milvus 向量检索、混合检索与向量聚类，完成上下文构建，支撑生产环境落地。
 - **Agent 应用研发**：基于 Function Calling 与 MCP 实现大模型工具调用与业务工具接入，推动 Agent 能力工程化落地。
 - **后端开发**：Java / Spring 业务模块设计与实现（含 OA 等内部平台；涉密项目，细节从略）；相关技术方案形成**发明专利 1 项**。
+
+## 核心能力
+
+- **RAG 与检索**：生产环境 Embedding 入库、Milvus 向量检索、混合检索、向量聚类与评测。
+- **Agent 工具调用**：Function Calling / MCP 工程化落地；70 个工具的 AI 知识库（5 个 MCP Server）；多 Provider 流式协议统一为单一 SSE。
+- **大模型微调与评测**：Qwen2.5-7B QLoRA、DPO、LawBench / 检索 / 引用忠实性评测 harness（在研）；vLLM 量化部署。
+- **时空建模与数据工程**：PyTorch / TensorFlow；ConvLSTM、SegED、GAT、TCN；一作 SCI Q2，多源数据工程与业务化落地；Java / Spring + Python / FastAPI 全栈；发明专利 1 项；法学双学位。
 
 ## 项目经历
 
