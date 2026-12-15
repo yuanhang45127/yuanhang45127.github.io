@@ -29,14 +29,10 @@ highlightsEn:
 roles: ['llm', 'algo', 'embedded']
 roleHighlights:
   embedded:
-    - '后端开发（Java / Spring）：信息系统业务模块设计与实现（涉密项目，细节从略）'
-    - '大模型应用研发：基于 Function Calling 与 MCP 实现大模型工具调用与业务工具接入'
-    - '专利：相关技术方案形成发明专利 1 项'
+    - 负责基于 Java / Spring 的信息系统模块开发，参与大模型应用研发。
 roleHighlightsEn:
   embedded:
-    - 'Backend development (Java / Spring): designed and implemented business modules of information systems (classified project — details omitted)'
-    - 'LLM application R&D: implemented LLM tool calling and business-tool integration with Function Calling and MCP'
-    - 'Patent: one invention patent derived from this work'
+    - Designed and implemented business modules in Java and Spring, and contributed to LLM application development.
 roleStack:
-  embedded: [Java, Spring, Git, Linux]
+  embedded: []
 ---

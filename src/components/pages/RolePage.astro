@@ -25,6 +25,35 @@ const awards = exp.filter((e) => e.data.kind === 'award' && e.data.roles.include
 const skills = exp.filter((e) => e.data.kind === 'skill' && e.data.roles.includes(role)).sort((a, b) => a.data.order - b.data.order);
 const projects = (await getCollection('projects')).filter((e) => e.data.roles.includes(role)).sort((a, b) => a.data.order - b.data.order);
 const research = (await getCollection('research')).filter((e) => e.data.roles.includes(role)).sort((a, b) => a.data.order - b.data.order);
+
+const sections = {
+  work: work.map(({ data }) => ({
+    title: zh ? data.title : data.titleEn,
+    period: data.period,
+    meta: zh ? data.org : data.orgEn,
+    highlights: (zh ? data.roleHighlights?.[role] : data.roleHighlightsEn?.[role]) ??
+      (zh ? data.highlights : data.highlightsEn),
+    stack: data.roleStack?.[role] ?? data.stack,
+  })),
+  projects: projects.map(({ data }) => ({
+    title: zh ? data.title : data.titleEn,
+    period: data.period,
+    meta: zh ? data.scope : data.scopeEn,
+    link: data.link,
+    tagline: zh ? data.tagline : data.taglineEn,
+    highlights: zh ? data.highlights : data.highlightsEn,
+    stack: data.stack,
+  })),
+  research: research.map(({ data }) => ({
+    title: zh ? data.title : data.titleEn,
+    period: data.period,
+    meta: `${zh ? data.org : data.orgEn} · ${zh ? data.role : data.roleEn}`,
+    highlights: zh ? data.highlights : data.highlightsEn,
+  })),
+};
+const sectionOrder = role === 'embedded'
+  ? (['projects', 'research', 'work'] as const)
+  : (['work', 'projects', 'research'] as const);
 ---
 
 <Base
@@ -49,56 +78,14 @@ const research = (await getCollection('research')).filter((e) => e.data.roles.in
         <a class="btn ghost" href={`${base}${prefix}cv/`}>{t['roles.fullCv']}</a>
       </div>
 
-      {work.length > 0 && (
+      {sectionOrder.map((section) => sections[section].length > 0 && (
         <>
-          <h2 class="section-label">{t['cv.work']}</h2>
-          {work.map((e) => (
-            <Entry
-              title={zh ? e.data.title : e.data.titleEn}
-              period={e.data.period}
-              meta={zh ? e.data.org : e.data.orgEn}
-              highlights={
-                (zh ? e.data.roleHighlights?.[role] : e.data.roleHighlightsEn?.[role]) ??
-                (zh ? e.data.highlights : e.data.highlightsEn)
-              }
-              stack={e.data.roleStack?.[role] ?? e.data.stack}
-              stackLabel={zh ? '技术栈' : 'Stack'}
-            />
+          <h2 class="section-label">{t[`cv.${section}`]}</h2>
+          {sections[section].map((entry) => (
+            <Entry {...entry} stackLabel={t['projects.stack']} />
           ))}
         </>
-      )}
-
-      {projects.length > 0 && (
-        <>
-          <h2 class="section-label">{t['cv.projects']}</h2>
-          {projects.map((e) => (
-            <Entry
-              title={zh ? e.data.title : e.data.titleEn}
-              period={e.data.period}
-              meta={zh ? e.data.scope : e.data.scopeEn}
-              link={e.data.link}
-              tagline={zh ? e.data.tagline : e.data.taglineEn}
-              highlights={zh ? e.data.highlights : e.data.highlightsEn}
-              stack={e.data.stack}
-              stackLabel={zh ? '技术栈' : 'Stack'}
-            />
-          ))}
-        </>
-      )}
-
-      {research.length > 0 && (
-        <>
-          <h2 class="section-label">{t['cv.research']}</h2>
-          {research.map((e) => (
-            <Entry
-              title={zh ? e.data.title : e.data.titleEn}
-              period={e.data.period}
-              meta={`${zh ? e.data.org : e.data.orgEn} · ${zh ? e.data.role : e.data.roleEn}`}
-              highlights={zh ? e.data.highlights : e.data.highlightsEn}
-            />
-          ))}
-        </>
-      )}
+      ))}
 
       {skills.length > 0 && (
         <>
