@@ -1,7 +1,7 @@
 // 网站文字编辑入口。按 Ctrl+F 搜索网页原句或项目名，替换引号内的文字。
 // 中文和英文并排保存在同一个文件。title / titleEn、highlights / highlightsEn 分别是中英文。
-// 页面共用经历与项目。roles 决定条目出现在哪些岗位页，order 越小，同一栏目里越靠前。
-// 提交到 main 后自动部署。岗位 PDF 在 public/roles/ 上传同名文件即可替换。
+// 首页、科研、工作、项目和通用简历共用这里的经历与项目；三个岗位页各自使用 src/content/roles/ 下的独立文稿。
+// order 越小，同一栏目里越靠前。提交到 main 后自动部署。
 
 // 首页简介、姓名、联系方式及通用简历短句
 export const profile = {
@@ -12,55 +12,16 @@ export const profile = {
   email: '2878765600@qq.com',
   locationZh: '江苏南京',
   locationEn: 'Nanjing, China',
+  birth: '2000.03',
+  degreeZh: '硕士',
+  politicsZh: '中共党员',
+  phone: '18013007316',
   taglineZh: '算法 · 时空数据挖掘 · 独立开发者',
   taglineEn: 'Algorithms · Spatiotemporal Data Mining · Indie Hacker',
   bioZh:
     '国科大硕士（信息与通信工程），现于某研究所从事软件开发与大模型应用研发，方向为 RAG、Agent 与工具调用；独立开发开源 AI 知识库 NoteLink 与邮件自动化 Agent MailRadar。硕士期间的多特征融合电离层时空预测模型部署于中国气象局业务系统。',
   bioEn:
     'M.Sc. in Information & Communication Engineering (UCAS). Currently a software engineer at a research institute in Nanjing, working on LLM application engineering — RAG, agents, and tool calling. I build NoteLink (an open-source AI knowledge base) and MailRadar (an email automation agent) on the side. My master’s research on multi-feature ionospheric forecasting was deployed into operational use at the China Meteorological Administration.',
-};
-
-// 岗位页：llm 大模型应用，algo 算法与数据，embedded 嵌入式与机器人
-export const roles = {
-  llm: {
-    labelZh: '大模型应用',
-    labelEn: 'LLM Applications',
-    titleZh: '大模型应用工程师 / AI Agent 工程师',
-    titleEn: 'LLM Application Engineer / AI Agent Engineer',
-    summaryZh:
-      '聚焦 RAG 检索、Agent 工具调用与垂域模型微调：生产环境 RAG / Agent 研发，加上 NoteLink、MailRadar 与法律垂域大模型适配项目。',
-    summaryEn:
-      'Focused on RAG retrieval, agent tool calling, and domain model fine-tuning: production RAG / agent engineering plus NoteLink, MailRadar, and a legal-domain LLM project.',
-    focusZh: ['RAG 检索', 'Agent / MCP', 'QLoRA / DPO', '法律垂域'],
-    focusEn: ['RAG retrieval', 'Agents / MCP', 'QLoRA / DPO', 'Legal domain'],
-    resumePdf: 'roles/resume-llm.pdf',
-  },
-  algo: {
-    labelZh: '算法 / 数据',
-    labelEn: 'Algorithms & Data',
-    titleZh: '算法工程师（时空数据挖掘 / 机器学习）',
-    titleEn: 'Algorithm Engineer (Spatiotemporal Data Mining / ML)',
-    summaryZh:
-      '一作 SCI Q2 论文与气象局业务系统部署；时序 / 时空预测、图神经网络与多源数据工程。',
-    summaryEn:
-      'First-author SCI Q2 paper and operational deployment at the China Meteorological Administration; spatiotemporal forecasting, graph neural networks, and multi-source data engineering.',
-    focusZh: ['时空预测', 'GAT / TCN / ConvLSTM', '多源数据工程', 'SCI Q2 一作'],
-    focusEn: ['Spatiotemporal forecasting', 'GAT / TCN / ConvLSTM', 'Multi-source data', 'First-author SCI Q2'],
-    resumePdf: 'roles/resume-algo.pdf',
-  },
-  embedded: {
-    labelZh: '嵌入式 / 机器人',
-    labelEn: 'Embedded & Robotics',
-    titleZh: '嵌入式软件工程师 / 电机控制 / 机器人系统',
-    titleEn: 'Embedded Software Engineer / Motor Control / Robotics',
-    summaryZh:
-      'STM32F407 / FreeRTOS 固件、自研主控板与 383 项宿主机单测；电赛省一、蓝桥杯省一。',
-    summaryEn:
-      'STM32F407 / FreeRTOS firmware, an in-house controller board, and 383 host-side unit checks; NUEDC and Lanqiao Cup provincial first prizes.',
-    focusZh: ['STM32 / FreeRTOS', '电机控制与安全联锁', 'KiCad PCB', '固件单元测试'],
-    focusEn: ['STM32 / FreeRTOS', 'Motor control & safety interlocks', 'KiCad PCB', 'Firmware unit tests'],
-    resumePdf: 'roles/resume-embedded.pdf',
-  },
 };
 
 // 首页三张导览卡
@@ -163,7 +124,7 @@ export const ui = {
   },
 } as const;
 
-// 工作、教育、技能与获奖。现职的岗位专用描述在 roleHighlights 里。
+// 工作、教育、技能与获奖（用于工作页和通用简历等共用页面）。
 export const experience = {
   "award-electronics": {
     "title": "全国大学生电子设计竞赛 · 省级一等奖",
@@ -180,9 +141,6 @@ export const experience = {
     "highlightsEn": [
       "Topic: wireless motion sensor node — designed a wearable sensor node acquiring body temperature, heart rate, step count, and exercise distance in real time",
       "As project lead, implemented the temperature sensing (LMT70) and step-counting functions in both hardware and software, and prepared the technical documentation and final defense"
-    ],
-    "roles": [
-      "embedded"
     ]
   },
   "award-english": {
@@ -207,9 +165,6 @@ export const experience = {
     "highlightsEn": [
       "Entered with the innovation-program project 'Ubiquitous Visual Perception and Understanding System for Rail Transit Autonomous Driving', serving as project lead",
       "Responsible for the project plan and pitch defense; the project explored LiDAR-based environment perception for cooperative autonomous driving"
-    ],
-    "roles": [
-      "embedded"
     ]
   },
   "award-lanqiao": {
@@ -223,9 +178,6 @@ export const experience = {
     ],
     "highlightsEn": [
       "Independently completed driver development and all required contest features on the official dev board, winning a provincial first prize"
-    ],
-    "roles": [
-      "embedded"
     ]
   },
   "award-ncre": {
@@ -265,25 +217,7 @@ export const experience = {
       "RAG knowledge Q&A: built the document embedding and ingestion pipeline, implemented vector search on Milvus, designed hybrid retrieval and vector clustering, and owned context construction for a production knowledge-QA application",
       "Agent R&D: implemented LLM tool calling and business-tool integration with Function Calling and MCP, bringing agent capabilities into production",
       "Patent: one invention patent derived from this work"
-    ],
-    "roles": [
-      "llm",
-      "algo",
-      "embedded"
-    ],
-    "roleHighlights": {
-      "embedded": [
-        "负责基于 Java / Spring 的信息系统模块开发，参与大模型应用研发。"
-      ]
-    },
-    "roleHighlightsEn": {
-      "embedded": [
-        "Designed and implemented business modules in Java and Spring, and contributed to LLM application development."
-      ]
-    },
-    "roleStack": {
-      "embedded": []
-    }
+    ]
   },
   "skill-ai": {
     "title": "AI / 深度学习",
@@ -295,10 +229,6 @@ export const experience = {
     ],
     "highlightsEn": [
       "PyTorch, TensorFlow, machine learning, deep learning, spatiotemporal data mining"
-    ],
-    "roles": [
-      "algo",
-      "llm"
     ]
   },
   "skill-data": {
@@ -311,9 +241,6 @@ export const experience = {
     ],
     "highlightsEn": [
       "Point cloud processing, spatiotemporal clustering (ST-DBSCAN), ConvLSTM family, OCR & image processing"
-    ],
-    "roles": [
-      "algo"
     ]
   },
   "skill-embedded": {
@@ -321,9 +248,6 @@ export const experience = {
     "titleEn": "Embedded & Hardware",
     "kind": "skill",
     "order": 7,
-    "roles": [
-      "embedded"
-    ],
     "highlights": [
       "STM32F407、FreeRTOS、SBUS、PID、MPU6050 / INA219、UART / I2C / ADC、KiCad 8、PCB 自动布线（Python / A*）"
     ],
@@ -341,11 +265,6 @@ export const experience = {
     ],
     "highlightsEn": [
       "Python, C, Java, TypeScript, MATLAB"
-    ],
-    "roles": [
-      "llm",
-      "algo",
-      "embedded"
     ]
   },
   "skill-llm-tuning": {
@@ -353,9 +272,6 @@ export const experience = {
     "titleEn": "LLM Fine-tuning & Evaluation",
     "kind": "skill",
     "order": 6,
-    "roles": [
-      "llm"
-    ],
     "highlights": [
       "Qwen2.5-7B、QLoRA、DPO、LawBench、vLLM"
     ],
@@ -373,10 +289,6 @@ export const experience = {
     ],
     "highlightsEn": [
       "RAG, embeddings, Milvus, hybrid retrieval, vector clustering, function calling, MCP, SSE streaming"
-    ],
-    "roles": [
-      "llm",
-      "algo"
     ]
   },
   "skill-tools": {
@@ -389,11 +301,6 @@ export const experience = {
     ],
     "highlightsEn": [
       "Git, Linux, Docker, FastAPI, React, pytest"
-    ],
-    "roles": [
-      "llm",
-      "algo",
-      "embedded"
     ]
   },
   "suda-bachelor": {
@@ -446,9 +353,6 @@ export const projects = {
       "NUEDC contest task: designed a wearable wireless sensor node acquiring body temperature, heart rate, step count, and exercise distance in real time",
       "As project lead, implemented the temperature sensing (LMT70) and step-counting functions in both hardware and software, and prepared the technical documentation and final defense",
       "Won First Prize (Provincial)"
-    ],
-    "roles": [
-      "embedded"
     ]
   },
   "contest-vision-perception": {
@@ -474,9 +378,6 @@ export const projects = {
       "Entered the Provincial \"Internet+\" Contest with the outcomes of our Undergraduate Innovation & Entrepreneurship Program project, as project lead",
       "Responsible for the project plan, pitch materials, and on-site defense",
       "Focused on LiDAR-based environment perception for cooperative autonomous driving; won Second Prize (Provincial)"
-    ],
-    "roles": [
-      "embedded"
     ]
   },
   "legal-llm": {
@@ -506,9 +407,6 @@ export const projects = {
       "QLoRA instruction tuning on Qwen2.5-7B; DPO preference alignment planned (rigorous statute citations vs. hallucinated citations, with ablations on beta and data size)",
       "Building a reproducible evaluation harness: LawBench subset + similar-case Recall@10 + citation faithfulness checks (statute existence and article-number validation, plus LLM-as-judge)",
       "Target: vLLM + quantized serving as an OpenAI-compatible API, wired into my NoteLink agent system to close the train–deploy–apply loop; training scripts, eval code, and LoRA adapters to be open-sourced"
-    ],
-    "roles": [
-      "llm"
     ]
   },
   "mailradar": {
@@ -542,10 +440,6 @@ export const projects = {
       "Incremental and idempotent: UID checkpoints plus UIDVALIDITY validation; a UIDVALIDITY change triggers a full rescan; local Markdown drafts are deduplicated by (subject, recipient) before IMAP APPEND",
       "Monitoring and notifications: systemd timers drive headless LLM radar jobs, deduplicated by content hash and delivered via ntfy / OpenClaw WeChat; a zero-dependency standard-library web console supports sync, draft scanning, and notifications",
       "Reliability: state files use tmp+rename atomic writes, notification failures are best-effort, and the core parsing/sync logic is unit-tested"
-    ],
-    "roles": [
-      "llm",
-      "algo"
     ]
   },
   "notelink": {
@@ -580,10 +474,6 @@ export const projects = {
       "Agent tooling: designed a provider-agnostic JSON tool-calling protocol with parsing, argument validation, execution, and result injection; shipped 70 built-in tools (notes CRUD, full-text search, backlinks, exams, arXiv/Zotero) exposed through 5 MCP servers over stdio + JSON-RPC",
       "Data and auth: Markdown as the single source of truth, multi-user isolation, PBKDF2 password hashing, HttpOnly cookie sessions, PDF/EPUB import, and a backlink graph; 160+ pytest cases cover auth, isolation, streaming, and sync",
       "Delivery: one-command Docker Compose deployment plus nginx/HTTPS docs; ~18k lines of code, open source under AGPL-3.0"
-    ],
-    "roles": [
-      "llm",
-      "algo"
     ]
   },
   "paper-atlas": {
@@ -614,9 +504,6 @@ export const projects = {
       "Each entry ships with a Chinese summary, core claims, and three talking points ready for discussion",
       "Daily email delivery before 7:30 AM, plus RSS — free to unsubscribe",
       "A companion page curating 17 free / open-source LLM learning resources in four categories"
-    ],
-    "roles": [
-      "llm"
     ]
   },
   "pindou": {
@@ -648,9 +535,6 @@ export const projects = {
       "One-shot OCR ingestion of Taobao order screenshots — connected-component localization with multi-threshold variant voting",
       "Pattern & photo recognition: grid detection plus per-cell nearest-color matching in Lab color space",
       "Flask + SQLite backend with JWT auth; native WeChat Mini-Program frontend (WeChat login, rewarded ads, membership)"
-    ],
-    "roles": [
-      "algo"
     ]
   },
   "stm32-scan-bot": {
@@ -685,9 +569,6 @@ export const projects = {
       "Safety-tiered actions: emergency-stop de-energizing, power-on self-test, watchdog feeding, and RC failsafe",
       "In-house PCB pipeline: a KiCad project generator + freerouting auto-routing + a custom two-layer A* trace completer, reaching zero DRC violations and zero unconnected nets",
       "Three rounds of market research on China's PV-cleaning robot industry (landscape / dual-machine water-wash scheme / off-the-shelf BOM)"
-    ],
-    "roles": [
-      "embedded"
     ]
   }
 };
@@ -732,10 +613,6 @@ export const research = {
       "Applied ST-DBSCAN spatiotemporal clustering to global GNSS station positioning accuracy and space-environment data",
       "Built a multi-feature ionospheric forecasting model on SAM-ConvLSTM with space-environment parameters as auxiliary predictors, markedly improving accuracy and stability",
       "The model was deployed into operational use at the China Meteorological Administration; drafted the project proposal and technical reports"
-    ],
-    "roles": [
-      "algo",
-      "llm"
     ]
   },
   "pointcloud-perception": {
@@ -757,10 +634,6 @@ export const research = {
       "Preprocessed solid-state LiDAR point clouds in MATLAB; detected dynamic targets with a voxel-center differencing method",
       "Performed human-body point cloud recognition with feature models and PointNet, and discriminated behavior patterns via bounding-box and skeleton extraction",
       "Awarded Outstanding Bachelor's Thesis; paper published at MLNLP (EI-indexed)"
-    ],
-    "roles": [
-      "algo",
-      "embedded"
     ]
   },
   "ubiquitous-vision": {

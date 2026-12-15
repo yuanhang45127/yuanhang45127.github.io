@@ -183,3 +183,23 @@ main.page { padding: 48px 0 64px; }
 .role-focus { margin: 0 0 22px; }
 .role-actions { margin-top: 4px; }
 .role-page .section-label:first-of-type { margin-top: 30px; }
+
+/* ===== 岗位页正文（独立 Markdown 文稿） ===== */
+.role-body { margin-top: 0; }
+.role-body h2 {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin: 36px 0 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.role-body h2:first-child { margin-top: 30px; }
+.role-body h3 { font-family: var(--serif); font-size: 19px; margin: 22px 0 6px; line-height: 1.4; }
+.role-body p { margin: 4px 0 8px; font-size: 15px; line-height: 1.75; text-align: justify; }
+.role-body ul, .role-body ol { margin: 6px 0 12px; padding-left: 22px; }
+.role-body li { margin: 4px 0; }
+.role-body blockquote { margin: 8px 0 12px; padding: 3px 14px; border-left: 2px solid var(--line); color: var(--muted); }
+.role-body code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; background: var(--paper); padding: 0 4px; }

@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
-import { readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
@@ -12,6 +12,9 @@ const distDir = path.join(root, 'dist');
 const targets = [
   { lang: 'zh', route: '/cv/print/', out: 'resume-zh.pdf' },
   { lang: 'en', route: '/en/cv/print/', out: 'resume-en.pdf' },
+  { lang: 'zh', route: '/roles/print/llm/', out: 'roles/resume-llm.pdf' },
+  { lang: 'zh', route: '/roles/print/algo/', out: 'roles/resume-algo.pdf' },
+  { lang: 'zh', route: '/roles/print/embedded/', out: 'roles/resume-embedded.pdf' },
 ];
 
 function findBrowser() {
@@ -177,6 +180,7 @@ async function main() {
           preferCSSPageSize: true,
         });
         const { size } = await stat(outPath);
+        await mkdir(path.join(root, 'public', path.dirname(target.out)), { recursive: true });
         await writeFile(path.join(root, 'public', target.out), await readFile(outPath));
         console.log(`✓ ${target.out} (${(size / 1024).toFixed(0)} KB)`);
       } catch (error) {

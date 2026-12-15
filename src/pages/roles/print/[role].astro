@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import { profile, roleKeys, type RoleKey } from '../../../config';
+import '../../../styles/role-print.css';
+import photo from '../../../assets/photo_id.jpg';
+
+export function getStaticPaths() {
+  return roleKeys.map((role) => ({ params: { role } }));
+}
+
+const { role } = Astro.params;
+const resume = (await getCollection('roleResumes')).find((entry) => entry.id === `${role}-zh`);
+if (!resume) throw new Error(`缺少岗位文稿：src/content/roles/${role}-zh.md`);
+const { Content } = await render(resume);
+const info = resume.data;
+const contact = [profile.birth, profile.locationZh, profile.degreeZh, profile.politicsZh, profile.phone, profile.email]
+  .filter(Boolean)
+  .join(' | ');
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{profile.nameZh} - 简历</title>
+  </head>
+  <body>
+    <main class="resume">
+      <table class="hdr">
+        <tr>
+          <td class="info">
+            <h1>{profile.nameZh}</h1>
+            <p class="intent"><strong>求职意向：{info.title}</strong></p>
+            <p class="contact">{contact}</p>
+          </td>
+          <td class="photo"><img src={photo.src} alt="" /></td>
+        </tr>
+      </table>
+      <div class="resume-body">
+        <Content />
+      </div>
+    </main>
+  </body>
+</html>

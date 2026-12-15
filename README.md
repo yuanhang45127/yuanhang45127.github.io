@@ -14,24 +14,25 @@ npm run build    # 产物在 dist/
 
 ## 更新内容（最常用）
 
-网页文案集中在 [src/site-copy.ts](src/site-copy.ts)。在 GitHub 打开文件，点击铅笔，搜索网页原句或项目名，替换引号内的文字，再点 **Commit changes** 提交到 `main`。GitHub Actions 会自动部署。
-
-- `profile` 和 `homeCards` 包含首页简介、联系方式与导览卡。
-- `roles` 包含各岗位页的标题、简介和关键词。`ui` 包含各页顶部介绍、栏目、按钮和页脚文字。
-- `experience`、`projects`、`research` 包含工作、教育、获奖、技能、项目和科研正文。中英文字段并排，例如 `title` 和 `titleEn`。
-- 现职的通用描述是 `highlights`，嵌入式岗位的简短描述是 `roleHighlights.embedded`。
+- **三个岗位页和对应 PDF**各自使用一份独立文稿，互不引用、互不影响：
+  - 大模型应用：`src/content/roles/llm-zh.md`（中文页和 PDF） / `llm-en.md`（英文页）
+  - 算法 / 数据：`src/content/roles/algo-zh.md` / `algo-en.md`
+  - 嵌入式 / 机器人：`src/content/roles/embedded-zh.md` / `embedded-en.md`
+- 每份岗位文稿顶部是 `label`、`title`、`summary`、`focus`，下面是 Markdown 正文。同一个项目在不同岗位下可以写不同长度和措辞；改一份不会改变其他岗位。
+- 首页、科研、工作、项目和通用简历共用内容集中在 `src/site-copy.ts`（`profile`、`homeCards`、`ui`、`experience`、`projects`、`research`），导航与按钮等界面文字也在其中的 `ui`。
+- 编辑完成后提交到 `main`，GitHub Actions 自动构建部署。
 
 ## 岗位页（`/roles/<key>/`，前台不显示入口）
 
-- 直接通过独立网址打开岗位页。大模型应用用 `/roles/llm/`，算法 / 数据用 `/roles/algo/`，嵌入式 / 机器人用 `/roles/embedded/`。英文版在路径前加 `/en`。
-- `src/site-copy.ts` 中每个条目的 `roles` 字段决定它出现在哪些岗位页，可填 `llm`、`algo` 或 `embedded`。
-- 要更新岗位下载文件，在 `public/roles/` 上传同名 PDF。三个文件分别叫 `resume-llm.pdf`、`resume-algo.pdf` 和 `resume-embedded.pdf`。
+- 三个独立网址：`/roles/llm/`（大模型应用）、`/roles/algo/`（算法 / 数据）、`/roles/embedded/`（嵌入式 / 机器人），英文对应 `/en/roles/<key>/`；前台不放岗位切换入口，直接访问对应网址即可。
+- 正文和页面顶部文字全部来自 `src/content/roles/<key>-zh.md` 或 `<key>-en.md`，不再从共享经历库按标签拼接。
+- 中文岗位 PDF（`dist/roles/resume-<key>.pdf`）在构建时由对应中文文稿经 `/roles/print/<key>/` 打印页自动生成，无需手工上传。
 
 ## 简历 PDF 自动生成
 
-`resume-zh.pdf` / `resume-en.pdf` 不再手工维护：`npm run build` 在 `astro build` 之后运行
-`scripts/build-resumes.mjs`，用无头 Chrome 打开 `/cv/print/`、`/en/cv/print/` 两个打印页
-（内容与简历页共用 `src/site-copy.ts`），自动产出中英文 PDF 到 `dist/`（并复制一份到
+`resume-zh.pdf` / `resume-en.pdf` 以及三个岗位 PDF 都不再手工维护：`npm run build` 在 `astro build` 之后运行
+`scripts/build-resumes.mjs`，用无头 Chrome 打开 `/cv/print/`、`/en/cv/print/` 和 `/roles/print/<key>/` 打印页
+（通用简历与简历页共用 `src/site-copy.ts`，岗位简历读取各自的 `src/content/roles/<key>-zh.md`），自动产出 PDF 到 `dist/`（并复制一份到
 `public/` 供本地 dev 预览，已加入 `.gitignore`）。改内容后重新 build 即可同步 PDF。
 
 - 打印版式：`src/components/pages/CvPrint.astro` + `src/styles/resume-print.css`

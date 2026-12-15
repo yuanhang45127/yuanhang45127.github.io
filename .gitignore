@@ -4,3 +4,4 @@ dist/
 .astro/
 HANDOFF.md
 public/resume-*.pdf
+public/roles/resume-*.pdf
