@@ -12,4 +12,5 @@ highlights:
 highlightsEn:
   - "Topic: wireless motion sensor node — designed a wearable sensor node acquiring body temperature, heart rate, step count, and exercise distance in real time"
   - "As project lead, implemented the temperature sensing (LMT70) and step-counting functions in both hardware and software, and prepared the technical documentation and final defense"
+roles: ['embedded']
 ---

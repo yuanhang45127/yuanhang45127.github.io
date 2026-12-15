@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Entry from '../Entry.astro';
+import RoleBar from '../RoleBar.astro';
+import { profile, roles, type RoleKey } from '../../config';
+import { ui, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  role: RoleKey;
+  alternatePath: string;
+}
+
+const { lang, role, alternatePath } = Astro.props;
+const t = ui[lang];
+const zh = lang === 'zh';
+const base = import.meta.env.BASE_URL;
+const prefix = lang === 'en' ? 'en/' : '';
+const info = roles[role];
+
+const exp = await getCollection('experience');
+const work = exp.filter((e) => e.data.kind === 'work' && e.data.roles.includes(role)).sort((a, b) => a.data.order - b.data.order);
+const education = exp.filter((e) => e.data.kind === 'education').sort((a, b) => a.data.order - b.data.order);
+const awards = exp.filter((e) => e.data.kind === 'award' && e.data.roles.includes(role)).sort((a, b) => a.data.order - b.data.order);
+const skills = exp.filter((e) => e.data.kind === 'skill' && e.data.roles.includes(role)).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).filter((e) => e.data.roles.includes(role)).sort((a, b) => a.data.order - b.data.order);
+const research = (await getCollection('research')).filter((e) => e.data.roles.includes(role)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  lang={lang}
+  title={zh ? `${info.titleZh} · ${profile.nameZh}` : `${info.titleEn} · ${profile.nameEn}`}
+  description={zh ? info.summaryZh : info.summaryEn}
+  active="roles"
+  {alternatePath}
+>
+  <main class="page role-page">
+    <div class="container">
+      <RoleBar lang={lang} current={role} />
+
+      <p class="role-eyebrow">
+        {zh ? '岗位视角' : 'Role view'} · {zh ? info.labelZh : info.labelEn}
+      </p>
+      <h1 class="page-title">{zh ? info.titleZh : info.titleEn}</h1>
+      <p class="page-desc">{zh ? info.summaryZh : info.summaryEn}</p>
+      <div class="pills role-focus">
+        {(zh ? info.focusZh : info.focusEn).map((f) => <span class="pill">{f}</span>)}
+      </div>
+      <div class="cv-actions role-actions">
+        <a class="btn primary" href={`${base}${info.resumePdf}`}>{t['roles.download']}</a>
+        <a class="btn ghost" href={`${base}${prefix}cv/`}>{t['roles.fullCv']}</a>
+      </div>
+
+      {work.length > 0 && (
+        <>
+          <h2 class="section-label">{t['cv.work']}</h2>
+          {work.map((e) => (
+            <Entry
+              title={zh ? e.data.title : e.data.titleEn}
+              period={e.data.period}
+              meta={zh ? e.data.org : e.data.orgEn}
+              highlights={
+                (zh ? e.data.roleHighlights?.[role] : e.data.roleHighlightsEn?.[role]) ??
+                (zh ? e.data.highlights : e.data.highlightsEn)
+              }
+              stack={e.data.roleStack?.[role] ?? e.data.stack}
+              stackLabel={zh ? '技术栈' : 'Stack'}
+            />
+          ))}
+        </>
+      )}
+
+      {projects.length > 0 && (
+        <>
+          <h2 class="section-label">{t['cv.projects']}</h2>
+          {projects.map((e) => (
+            <Entry
+              title={zh ? e.data.title : e.data.titleEn}
+              period={e.data.period}
+              meta={zh ? e.data.scope : e.data.scopeEn}
+              link={e.data.link}
+              tagline={zh ? e.data.tagline : e.data.taglineEn}
+              highlights={zh ? e.data.highlights : e.data.highlightsEn}
+              stack={e.data.stack}
+              stackLabel={zh ? '技术栈' : 'Stack'}
+            />
+          ))}
+        </>
+      )}
+
+      {research.length > 0 && (
+        <>
+          <h2 class="section-label">{t['cv.research']}</h2>
+          {research.map((e) => (
+            <Entry
+              title={zh ? e.data.title : e.data.titleEn}
+              period={e.data.period}
+              meta={`${zh ? e.data.org : e.data.orgEn} · ${zh ? e.data.role : e.data.roleEn}`}
+              highlights={zh ? e.data.highlights : e.data.highlightsEn}
+            />
+          ))}
+        </>
+      )}
+
+      {skills.length > 0 && (
+        <>
+          <h2 class="section-label">{t['cv.skills']}</h2>
+          {skills.map((e) => {
+            const items = zh ? e.data.highlights : e.data.highlightsEn;
+            return (
+              <p style="margin: 6px 0;">
+                <strong>{zh ? e.data.title : e.data.titleEn}</strong>
+                <span style="color: var(--muted);"> — {items.join(zh ? '、' : ', ')}</span>
+              </p>
+            );
+          })}
+        </>
+      )}
+
+      {awards.length > 0 && (
+        <>
+          <h2 class="section-label">{t['cv.awards']}</h2>
+          {awards.map((e) => (
+            <Entry
+              title={zh ? e.data.title : e.data.titleEn}
+              period={e.data.period}
+              detail={zh ? e.data.detail : e.data.detailEn}
+              highlights={zh ? e.data.highlights : e.data.highlightsEn}
+            />
+          ))}
+        </>
+      )}
+
+      {education.length > 0 && (
+        <>
+          <h2 class="section-label">{t['cv.education']}</h2>
+          {education.map((e) => (
+            <Entry
+              title={zh ? e.data.title : e.data.titleEn}
+              period={e.data.period}
+              meta={zh ? e.data.org : e.data.orgEn}
+              detail={zh ? e.data.detail : e.data.detailEn}
+            />
+          ))}
+        </>
+      )}
+    </div>
+  </main>
+</Base>

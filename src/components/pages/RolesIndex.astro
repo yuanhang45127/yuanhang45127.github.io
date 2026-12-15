@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import { profile, roles, roleKeys } from '../../config';
+import { ui, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  alternatePath: string;
+}
+
+const { lang, alternatePath } = Astro.props;
+const t = ui[lang];
+const zh = lang === 'zh';
+const base = import.meta.env.BASE_URL;
+const prefix = lang === 'en' ? 'en/' : '';
+---
+
+<Base
+  lang={lang}
+  title={zh ? `岗位视角 · ${profile.nameZh}` : `Roles · ${profile.nameEn}`}
+  description={t['roles.pageDesc']}
+  active="roles"
+  {alternatePath}
+>
+  <main class="page">
+    <div class="container">
+      <h1 class="page-title">{t['roles.pageTitle']}</h1>
+      <p class="page-desc">{t['roles.pageDesc']}</p>
+      <div class="role-grid">
+        {roleKeys.map((key) => {
+          const r = roles[key];
+          const href = `${base}${prefix}roles/${key}/`;
+          return (
+            <article class="role-card">
+              <span class="role-label">{zh ? r.labelZh : r.labelEn}</span>
+              <h2><a href={href}>{zh ? r.titleZh : r.titleEn}</a></h2>
+              <p>{zh ? r.summaryZh : r.summaryEn}</p>
+              <div class="pills">
+                {(zh ? r.focusZh : r.focusEn).map((f) => <span class="pill">{f}</span>)}
+              </div>
+              <p class="role-card-actions">
+                <a class="btn primary" href={href}>{t['roles.viewRole']}</a>
+                <a class="btn ghost" href={`${base}${r.resumePdf}`}>{t['roles.downloadShort']}</a>
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </main>
+</Base>

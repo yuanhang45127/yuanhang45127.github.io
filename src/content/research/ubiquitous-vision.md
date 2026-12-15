@@ -7,7 +7,7 @@ orgEn: Soochow University · Undergraduate Innovation & Entrepreneurship Program
 role: 项目负责人
 roleEn: Project Lead
 category: undergrad
-order: 3
+order: 4
 highlights:
   - 负责项目申请书书写、文件内容完成及无人驾驶理解系统开发
   - 完成面向无人驾驶的车路协同环境感知关键技术中的激光雷达感知与探索

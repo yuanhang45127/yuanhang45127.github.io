@@ -20,4 +20,5 @@ highlightsEn:
   - "Safety-tiered actions: emergency-stop de-energizing, power-on self-test, watchdog feeding, and RC failsafe"
   - "In-house PCB pipeline: a KiCad project generator + freerouting auto-routing + a custom two-layer A* trace completer, reaching zero DRC violations and zero unconnected nets"
   - Three rounds of market research on China's PV-cleaning robot industry (landscape / dual-machine water-wash scheme / off-the-shelf BOM)
+roles: ['embedded']
 ---

@@ -12,4 +12,5 @@ highlights:
 highlightsEn:
   - "Entered with the innovation-program project 'Ubiquitous Visual Perception and Understanding System for Rail Transit Autonomous Driving', serving as project lead"
   - "Responsible for the project plan and pitch defense; the project explored LiDAR-based environment perception for cooperative autonomous driving"
+roles: ['embedded']
 ---

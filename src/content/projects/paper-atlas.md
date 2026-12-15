@@ -19,4 +19,5 @@ highlightsEn:
   - "Each entry ships with a Chinese summary, core claims, and three talking points ready for discussion"
   - Daily email delivery before 7:30 AM, plus RSS — free to unsubscribe
   - A companion page curating 17 free / open-source LLM learning resources in four categories
+roles: ['llm']
 ---

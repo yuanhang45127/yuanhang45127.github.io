@@ -1,6 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const role = z.enum(['llm', 'algo', 'embedded']);
+
 const research = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
   schema: z.object({
@@ -14,6 +16,7 @@ const research = defineCollection({
     category: z.enum(['master', 'undergrad']),
     highlights: z.array(z.string()),
     highlightsEn: z.array(z.string()),
+    roles: z.array(role).default([]),
     order: z.number(),
   }),
 });
@@ -32,6 +35,10 @@ const experience = defineCollection({
     stack: z.array(z.string()).default([]),
     highlights: z.array(z.string()).default([]),
     highlightsEn: z.array(z.string()).default([]),
+    roles: z.array(role).default([]),
+    roleHighlights: z.record(role, z.array(z.string())).optional(),
+    roleHighlightsEn: z.record(role, z.array(z.string())).optional(),
+    roleStack: z.record(role, z.array(z.string())).optional(),
     order: z.number(),
   }),
 });
@@ -51,6 +58,7 @@ const projects = defineCollection({
     highlightsEn: z.array(z.string()),
     link: z.string().optional(),
     kind: z.enum(['indie', 'contest']).default('indie'),
+    roles: z.array(role).default([]),
     order: z.number(),
   }),
 });

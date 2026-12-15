@@ -7,4 +7,5 @@ highlights:
   - Git、Linux、Docker、FastAPI、React、pytest
 highlightsEn:
   - Git, Linux, Docker, FastAPI, React, pytest
+roles: ['llm', 'algo', 'embedded']
 ---

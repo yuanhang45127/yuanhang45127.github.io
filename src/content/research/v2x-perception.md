@@ -7,7 +7,7 @@ orgEn: Soochow University · 22nd Undergraduate Research Fund
 role: 项目负责人
 roleEn: Project Lead
 category: undergrad
-order: 2
+order: 3
 highlights:
   - 负责项目申请书撰写、文件内容完成及激光雷达环境感知技术探索
   - 完成面向无人驾驶的车路协同环境感知中激光雷达对运动环境的感知与探索

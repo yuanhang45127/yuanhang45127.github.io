@@ -7,7 +7,7 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
-  active: 'home' | 'research' | 'work' | 'projects' | 'cv';
+  active: 'home' | 'research' | 'work' | 'projects' | 'cv' | 'roles';
   alternatePath: string;
 }
 
@@ -17,6 +17,7 @@ const year = new Date().getFullYear();
 const base = import.meta.env.BASE_URL;
 const nav = [
   { key: 'home', href: '', label: t['nav.home'] },
+  { key: 'roles', href: 'roles/', label: t['nav.roles'] },
   { key: 'research', href: 'research/', label: t['nav.research'] },
   { key: 'work', href: 'work/', label: t['nav.work'] },
   { key: 'projects', href: 'projects/', label: t['nav.projects'] },

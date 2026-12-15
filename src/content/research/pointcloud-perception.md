@@ -7,7 +7,7 @@ orgEn: Soochow University · Bachelor's Thesis
 role: 毕业论文项目
 roleEn: Bachelor's Thesis
 category: undergrad
-order: 1
+order: 2
 highlights:
   - 基于 Matlab 平台对固态激光雷达点云数据进行预处理，使用基于体素中心的差分法感知动态目标
   - 基于人体特征模型及 PointNet 深度学习方法完成人体点云感知，并结合包围框与骨架提取进行行为模式判别
@@ -16,4 +16,5 @@ highlightsEn:
   - Preprocessed solid-state LiDAR point clouds in MATLAB; detected dynamic targets with a voxel-center differencing method
   - Performed human-body point cloud recognition with feature models and PointNet, and discriminated behavior patterns via bounding-box and skeleton extraction
   - Awarded Outstanding Bachelor's Thesis; paper published at MLNLP (EI-indexed)
+roles: ['algo', 'embedded']
 ---

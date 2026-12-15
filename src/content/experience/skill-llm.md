@@ -7,4 +7,5 @@ highlights:
   - RAG、Embedding、Milvus、混合检索、向量聚类、Function Calling、MCP、SSE 流式
 highlightsEn:
   - RAG, embeddings, Milvus, hybrid retrieval, vector clustering, function calling, MCP, SSE streaming
+roles: ['llm', 'algo']
 ---

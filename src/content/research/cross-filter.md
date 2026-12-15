@@ -7,7 +7,7 @@ orgEn: Soochow University
 role: 个人研究
 roleEn: Independent Study
 category: undergrad
-order: 4
+order: 5
 highlights:
   - 通过交叉十字滤波方法完成复杂场景下轨道交通铁路线提取，成功实现滤波算法与铁道提取
 highlightsEn:

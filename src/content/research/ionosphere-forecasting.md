@@ -18,4 +18,5 @@ highlightsEn:
   - Applied ST-DBSCAN spatiotemporal clustering to global GNSS station positioning accuracy and space-environment data
   - Built a multi-feature ionospheric forecasting model on SAM-ConvLSTM with space-environment parameters as auxiliary predictors, markedly improving accuracy and stability
   - The model was deployed into operational use at the China Meteorological Administration; drafted the project proposal and technical reports
+roles: ['algo', 'llm']
 ---

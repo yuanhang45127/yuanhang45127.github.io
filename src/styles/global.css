@@ -177,3 +177,58 @@ main.page { padding: 48px 0 64px; }
   .site-header .container { flex-direction: column; gap: 10px; }
   .entry-head { flex-direction: column; gap: 2px; }
 }
+
+/* ===== 岗位视角 ===== */
+.role-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.role-bar-label { color: var(--muted); }
+.role-chip {
+  border: 1px solid var(--line);
+  padding: 3px 14px;
+  color: var(--text);
+  background: #fff;
+  font-size: 14px;
+}
+.role-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.role-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.role-bar-all { margin-left: auto; color: var(--accent); font-size: 14px; }
+.role-eyebrow { color: var(--accent); font-size: 13px; letter-spacing: 0.08em; margin: 0 0 8px; }
+.role-focus { margin: 0 0 22px; }
+.role-actions { margin-top: 4px; }
+.role-page .section-label:first-of-type { margin-top: 30px; }
+.home-roles { padding: 8px 0 40px; border-top: 1px solid var(--line); }
+.home-roles-head h2 { font-size: 22px; margin: 28px 0 4px; }
+.home-roles-head p { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+.role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.role-card {
+  display: block;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  padding: 22px;
+  color: var(--text);
+  background: #fff;
+}
+a.role-card:hover { background: var(--paper); text-decoration: none; }
+.role-label { display: inline-block; font-size: 12px; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
+.role-card h2, .role-card h3 { margin: 0 0 8px; font-size: 18px; }
+.role-card p { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.role-card .pills { margin: 0 0 16px; }
+.role-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.role-card-actions .btn { padding: 6px 14px; font-size: 14px; }
+.role-card .go { display: inline-block; margin-top: 4px; font-size: 14px; color: var(--accent); }
+.cv-role-downloads { margin: 0 0 36px; }
+.cv-role-note { color: var(--muted); font-size: 14px; margin: -6px 0 12px; }
+.cv-role-downloads .btn { padding: 6px 16px; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .role-grid { grid-template-columns: 1fr; }
+  .role-bar-all { margin-left: 0; }
+}

@@ -18,4 +18,5 @@ highlightsEn:
   - One-shot OCR ingestion of Taobao order screenshots — connected-component localization with multi-threshold variant voting
   - "Pattern & photo recognition: grid detection plus per-cell nearest-color matching in Lab color space"
   - Flask + SQLite backend with JWT auth; native WeChat Mini-Program frontend (WeChat login, rewarded ads, membership)
+roles: ['algo']
 ---
