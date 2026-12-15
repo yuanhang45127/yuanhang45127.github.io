@@ -26,7 +26,7 @@ const projects = (await getCollection('projects')).filter((e) => e.data.kind ===
 <Base
   lang={lang}
   title={zh ? `简历 · ${profile.nameZh}` : `CV · ${profile.nameEn}`}
-  description={zh ? '刘远航的在线简历：教育背景、项目经历、工作经历、科研经历、竞赛获奖与技能。' : 'CV of Yuanhang Liu: education, projects, experience, research, awards, and skills.'}
+  description={t['cv.metaDescription']}
   active="cv"
   {alternatePath}
 >
@@ -59,7 +59,7 @@ const projects = (await getCollection('projects')).filter((e) => e.data.kind ===
           tagline={zh ? e.data.tagline : e.data.taglineEn}
           highlights={zh ? e.data.highlights : e.data.highlightsEn}
           stack={e.data.stack}
-          stackLabel={zh ? '技术栈' : 'Stack'}
+          stackLabel={t['projects.stack']}
         />
       ))}
 
@@ -71,7 +71,7 @@ const projects = (await getCollection('projects')).filter((e) => e.data.kind ===
           meta={zh ? e.data.org : e.data.orgEn}
           highlights={zh ? e.data.highlights : e.data.highlightsEn}
           stack={e.data.stack}
-          stackLabel={zh ? '技术栈' : 'Stack'}
+          stackLabel={t['projects.stack']}
         />
       ))}
 

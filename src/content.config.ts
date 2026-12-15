@@ -1,10 +1,10 @@
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import * as copy from './site-copy';
 
 const role = z.enum(['llm', 'algo', 'embedded']);
 
 const research = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
+  loader: () => copy.research,
   schema: z.object({
     title: z.string(),
     titleEn: z.string(),
@@ -22,7 +22,7 @@ const research = defineCollection({
 });
 
 const experience = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
+  loader: () => copy.experience,
   schema: z.object({
     title: z.string(),
     titleEn: z.string(),
@@ -44,7 +44,7 @@ const experience = defineCollection({
 });
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: () => copy.projects,
   schema: z.object({
     title: z.string(),
     titleEn: z.string(),

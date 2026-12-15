@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { profile } from '../../config';
+import { homeCards } from '../../site-copy';
 import { ui, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -15,17 +16,7 @@ const zh = lang === 'zh';
 const name = lang === 'zh' ? profile.nameZh : profile.nameEn;
 const otherName = lang === 'zh' ? profile.nameEn : profile.nameZh;
 
-const cards = lang === 'zh'
-  ? [
-      { href: 'research/', title: '科研', desc: '电离层时空预测模型部署于中国气象局业务系统；点云感知毕业论文获 EI 收录。', go: '查看科研经历 →' },
-      { href: 'work/', title: '工作', desc: '某研究所软件开发：Java / Spring 后端；RAG（Embedding + Milvus + 混合检索）；Agent 工具调用（Function Calling / MCP）。', go: '查看工作经历 →' },
-      { href: 'projects/', title: '独立项目', desc: '墨链 NoteLink（开源 AI 知识库，70 个 MCP 工具）、MailRadar 邮件自动化 Agent、Paper Atlas 论文日报、PinDou 与光伏清洗机器人固件。', go: '查看独立项目 →' },
-    ]
-  : [
-      { href: 'research/', title: 'Research', desc: 'Ionospheric forecasting deployed at the China Meteorological Administration; EI-indexed LiDAR perception thesis.', go: 'Research →' },
-      { href: 'work/', title: 'Work', desc: 'Software engineering at a research institute: Java / Spring backends; RAG with embeddings, Milvus, and hybrid retrieval; agent tool calling with Function Calling and MCP.', go: 'Work →' },
-      { href: 'projects/', title: 'Side Projects', desc: 'NoteLink (open-source AI knowledge base with 70 MCP tools), MailRadar (email automation agent), Paper Atlas, PinDou, and PV-cleaning robot firmware.', go: 'Projects →' },
-    ];
+const cards = homeCards[lang];
 ---
 
 <Base
@@ -59,10 +50,8 @@ const cards = lang === 'zh'
     </section>
     <section class="container">
       <p class="awards-strip">
-        <strong>{zh ? '竞赛获奖' : 'Contest awards'}</strong>
-        {zh
-          ? '全国大学生电子设计竞赛省级一等奖（2020）· 蓝桥杯电子组省级一等奖（2021）· 省级“互联网 +”大赛二等奖（2020）'
-          : 'NUEDC First Prize, Provincial (2020) · Lanqiao Cup First Prize, Provincial (2021) · "Internet+" Contest Second Prize, Provincial (2020)'}
+        <strong>{t['home.awardsTitle']}</strong>
+        {t['home.awardsSummary']}
         <a href={`${base}${prefix}cv/`}>{t['home.awardsLink']}</a>
       </p>
     </section>

@@ -20,18 +20,14 @@ const contest = all.filter((p) => p.data.kind === 'contest');
 <Base
   lang={lang}
   title={`${t['section.projects']} · ${zh ? profile.nameZh : profile.nameEn}`}
-  description={zh ? '项目：墨链 NoteLink AI 知识库、MailRadar 邮件自动化 Agent、Paper Atlas 论文日报、PinDou、光伏清洗机器人固件，以及本科阶段的竞赛项目。' : 'Projects: NoteLink (AI knowledge base), MailRadar (email automation agent), Paper Atlas, PinDou, PV-cleaning robot firmware, and undergraduate contest projects.'}
+  description={t['projects.metaDescription']}
   active="projects"
   {alternatePath}
 >
   <main class="page">
     <div class="container">
       <h1 class="page-title">{t['section.projects']}</h1>
-      <p class="page-desc">
-        {zh
-          ? '业余时间做的产品和小工具，以及本科阶段获省级奖项的竞赛项目。'
-          : 'Products and tools built in my spare time, plus provincial-award-winning contest projects from my undergraduate years.'}
-      </p>
+      <p class="page-desc">{t['projects.intro']}</p>
 
       <h2 class="section-label">{t['section.projectsIndie']}</h2>
       {indie.map((p) => (

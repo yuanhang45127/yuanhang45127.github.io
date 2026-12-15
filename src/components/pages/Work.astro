@@ -20,21 +20,17 @@ const skills = all.filter((e) => e.data.kind === 'skill').sort((a, b) => a.data.
 
 <Base
   lang={lang}
-  title={zh ? `工作 · ${profile.nameZh}` : `Work · ${profile.nameEn}`}
-  description={zh ? '工作经历与技能栈：Java / Spring、RAG、Agent、时空数据挖掘。' : 'Work experience and skills: Java / Spring, RAG, agents, spatiotemporal data mining.'}
+  title={`${t['section.work']} · ${zh ? profile.nameZh : profile.nameEn}`}
+  description={t['work.metaDescription']}
   active="work"
   {alternatePath}
 >
   <main class="page">
     <div class="container">
       <h1 class="page-title">{t['section.work']}</h1>
-      <p class="page-desc">
-        {zh
-          ? '现于某研究所从事软件开发与大模型应用研发：Java / Spring 后端、RAG（Embedding + Milvus + 混合检索）、Agent 工具调用（Function Calling / MCP）。'
-          : 'Software engineering and LLM application R&D at a research institute in Nanjing: Java / Spring backends, RAG (embeddings, Milvus, hybrid retrieval), and agent tool calling (Function Calling / MCP).'}
-      </p>
+      <p class="page-desc">{t['work.intro']}</p>
 
-      <h2 class="section-label">{zh ? '工作经历' : 'Experience'}</h2>
+      <h2 class="section-label">{t['cv.work']}</h2>
       {work.map((e) => (
         <Entry
           title={zh ? e.data.title : e.data.titleEn}
@@ -42,7 +38,7 @@ const skills = all.filter((e) => e.data.kind === 'skill').sort((a, b) => a.data.
           meta={zh ? e.data.org : e.data.orgEn}
           highlights={zh ? e.data.highlights : e.data.highlightsEn}
           stack={e.data.stack}
-          stackLabel={zh ? '技术栈' : 'Stack'}
+          stackLabel={t['projects.stack']}
         />
       ))}
 
