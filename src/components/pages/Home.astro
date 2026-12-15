@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { profile, roles, roleKeys } from '../../config';
+import { profile } from '../../config';
 import { ui, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -46,25 +46,6 @@ const cards = lang === 'zh'
           <a class="btn primary" href={`${base}${prefix}cv/`}>{t['home.resume']}</a>
           <a class="btn ghost" href={`${base}resume-${lang}.pdf`}>{t['home.cvDownload']}</a>
         </div>
-      </div>
-    </section>
-    <section class="container home-roles">
-      <div class="home-roles-head">
-        <h2>{t['home.rolesTitle']}</h2>
-        <p>{t['home.rolesDesc']}</p>
-      </div>
-      <div class="role-grid">
-        {roleKeys.map((key) => {
-          const r = roles[key];
-          return (
-            <a class="role-card" href={`${base}${prefix}roles/${key}/`}>
-              <span class="role-label">{zh ? r.labelZh : r.labelEn}</span>
-              <h3>{zh ? r.titleZh : r.titleEn}</h3>
-              <p>{zh ? r.summaryZh : r.summaryEn}</p>
-              <span class="go">{t['roles.viewRole']}</span>
-            </a>
-          );
-        })}
       </div>
     </section>
     <section class="container triptych">

@@ -24,9 +24,9 @@ npm run build    # 产物在 dist/
 
 改完 `git push`，GitHub Actions 自动构建部署，约 1 分钟上线。
 
-## 岗位视角（`/roles/`）
+## 岗位页（`/roles/<key>/`，前台不显示入口）
 
-- 导航「岗位」进入三个岗位页：`/roles/llm/`（大模型应用）、`/roles/algo/`（算法 / 数据）、`/roles/embedded/`（嵌入式 / 机器人），英文对应 `/en/roles/...`。
+- 三个独立网址：`/roles/llm/`（大模型应用）、`/roles/algo/`（算法 / 数据）、`/roles/embedded/`（嵌入式 / 机器人），英文对应 `/en/roles/<key>/`；前台不放岗位切换入口，直接访问对应网址即可。
 - 条目是否出现在某个岗位页由 frontmatter 的 `roles` 控制（`projects/`、`research/`、`experience/` 的工作、技能、获奖都支持），可选值 `llm` / `algo` / `embedded`。
 - 岗位标题、简介、标签与对应 PDF 路径在 `src/config.ts` 的 `roles` 里定义。
 - 岗位简历 PDF 放在 `public/roles/resume-{llm,algo,embedded}.pdf`，与 `My_Research/刘远航-简历-社招-*.pdf` 对应；更新简历后同步拷贝到 `public/roles/` 再 push。

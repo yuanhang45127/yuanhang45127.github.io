@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Entry from '../Entry.astro';
-import { profile, roles, roleKeys } from '../../config';
+import { profile } from '../../config';
 import { ui, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -38,18 +38,6 @@ const projects = (await getCollection('projects')).filter((e) => e.data.kind ===
       <div class="cv-actions">
         <a class="btn primary" href={`${base}resume-zh.pdf`}>{t['cv.downloadZh']}</a>
         <a class="btn ghost" href={`${base}resume-en.pdf`}>{t['cv.downloadEn']}</a>
-      </div>
-
-      <div class="cv-role-downloads">
-        <h2 class="section-label">{t['cv.roleDownloads']}</h2>
-        <p class="cv-role-note">{t['cv.roleDownloadsNote']}</p>
-        <div class="cv-actions">
-          {roleKeys.map((key) => (
-            <a class="btn ghost" href={`${base}${roles[key].resumePdf}`}>
-              {zh ? `${roles[key].labelZh}版 PDF` : `${roles[key].labelEn} (中文 PDF)`}
-            </a>
-          ))}
-        </div>
       </div>
 
       <h2 class="section-label">{t['cv.education']}</h2>

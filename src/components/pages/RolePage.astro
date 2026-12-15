@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Entry from '../Entry.astro';
-import RoleBar from '../RoleBar.astro';
 import { profile, roles, type RoleKey } from '../../config';
 import { ui, type Lang } from '../../i18n/ui';
 
@@ -37,8 +36,6 @@ const research = (await getCollection('research')).filter((e) => e.data.roles.in
 >
   <main class="page role-page">
     <div class="container">
-      <RoleBar lang={lang} current={role} />
-
       <p class="role-eyebrow">
         {zh ? '岗位视角' : 'Role view'} · {zh ? info.labelZh : info.labelEn}
       </p>
