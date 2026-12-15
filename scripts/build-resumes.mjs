@@ -13,7 +13,6 @@ const targets = [
   { lang: 'zh', route: '/cv/print/', out: 'resume-zh.pdf' },
   { lang: 'en', route: '/en/cv/print/', out: 'resume-en.pdf' },
   { lang: 'zh', route: '/roles/print/llm/', out: 'roles/resume-llm.pdf' },
-  { lang: 'zh', route: '/roles/print/algo/', out: 'roles/resume-algo.pdf' },
   { lang: 'zh', route: '/roles/print/embedded/', out: 'roles/resume-embedded.pdf' },
 ];
 

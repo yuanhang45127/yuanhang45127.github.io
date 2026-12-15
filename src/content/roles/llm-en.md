@@ -1,12 +1,12 @@
 ---
-label: 'LLM Applications'
-title: 'LLM Application Engineer / AI Agent Engineer'
-summary: 'Focused on RAG retrieval, agent tool calling, and domain model fine-tuning: production RAG / agent engineering plus NoteLink, MailRadar, and a legal-domain LLM project.'
+label: 'LLM Applications / Algorithms & Data'
+title: 'LLM Application / Algorithm Engineer'
+summary: 'Production RAG / agent engineering and domain model fine-tuning, plus spatiotemporal forecasting and multi-source data engineering: a first-author SCI Q2 paper, deployed at the China Meteorological Administration.'
 focus:
-  - 'RAG retrieval'
-  - 'Agents / MCP'
+  - 'RAG / Agents'
   - 'QLoRA / DPO'
-  - 'Legal domain'
+  - 'Spatiotemporal forecasting'
+  - 'First-author SCI Q2'
 ---
 
 ## Experience
@@ -39,7 +39,7 @@ focus:
 
 ### NoteLink — Open-source AI Knowledge Base
 
-**Solo project · open source · self-hosted (AGPL-3.0)  · github.com/lorry776/NoteLinked → · 2026.10 – 至今**
+**Solo project · open source · self-hosted (AGPL-3.0) · github.com/lorry776/NoteLinked → · 2026.10 – 至今**
 
 > An AI note system built on plain Markdown: multi-provider streaming chat, knowledge graph, exam prep, and 70 MCP tools
 
@@ -52,7 +52,7 @@ focus:
 
 ### MailRadar — Self-hosted Email Automation Agent
 
-**Solo project · open source · self-hosted with systemd timers  · github.com/yuanhang45127/Email-Agent → · 2026.10 – 至今**
+**Solo project · open source · self-hosted with systemd timers · github.com/yuanhang45127/Email-Agent → · 2026.10 – 至今**
 
 > A self-hosted email automation and information-watch agent: incremental IMAP sync, draft management, headless LLM radar, and multi-channel notifications
 
@@ -65,7 +65,7 @@ focus:
 
 ### Paper Atlas — Daily arXiv Digest
 
-**Solo project · auto-updated daily · self-hosted  · paper.obsidianlyh.top → · 2026.11 – 至今**
+**Solo project · auto-updated daily · self-hosted · paper.obsidianlyh.top → · 2026.11 – 至今**
 
 > Three curated arXiv papers every morning (LLMs × AI for Law), with Chinese summaries and discussion prompts
 
@@ -75,6 +75,14 @@ focus:
 - A companion page curating 17 free / open-source LLM learning resources in four categories
 
 **Stack**: arXiv · 每日自动更新 · 中文精读 · 邮件订阅 · RSS
+
+### PinDou — Perler Bead Inventory & Artwork Toolkit
+
+**Solo side project · 2026.09 – 至今**
+
+- WeChat Mini-Program + Flask / SQLite; OCR ingestion of Taobao order screenshots (connected-component localization with multi-threshold voting) and grid detection plus per-cell nearest-color matching in Lab color space
+
+**Stack**: 微信小程序原生 · Flask · SQLite · JWT · OCR · OpenCV · Lab 色差匹配
 
 ## Research Experience
 
@@ -87,17 +95,19 @@ focus:
 - Built a multi-feature ionospheric forecasting model on SAM-ConvLSTM with space-environment parameters as auxiliary predictors, markedly improving accuracy and stability
 - The model was deployed into operational use at the China Meteorological Administration; drafted the project proposal and technical reports
 
-## Skills
+### SBAS Integrity Parameter Prediction (GAT + TCN)
 
-**Programming Languages** — Python, C, Java, TypeScript, MATLAB
+**Chinese Academy of Sciences · Collaborative Research · 2023 – 2024**
 
-**AI / Deep Learning** — PyTorch, TensorFlow, machine learning, deep learning, spatiotemporal data mining
+- Predicted the integrity parameter (GIVE) for satellite-based augmentation systems (SBAS) with a graph attention network (GAT) over station topology and TCN temporal features; published in Space Weather (SCI Q2, fourth author)
 
-**LLM Applications & Agents** — RAG, embeddings, Milvus, hybrid retrieval, vector clustering, function calling, MCP, SSE streaming
+### Multi-Source Point Cloud Perception of Abnormal Events in Rail Transit
 
-**Tooling & Engineering** — Git, Linux, Docker, FastAPI, React, pytest
+**Soochow University · Bachelor's Thesis · 2021.11 – 2022.06**
 
-**LLM Fine-tuning & Evaluation** — Qwen2.5-7B, QLoRA, DPO, LawBench, vLLM
+- Preprocessed solid-state LiDAR point clouds in MATLAB; detected dynamic targets with a voxel-center differencing method
+- Performed human-body point cloud perception with feature models and PointNet, and discriminated behavior patterns via bounding-box and skeleton extraction
+- Awarded Outstanding Bachelor's Thesis; paper published at MLNLP (EI-indexed)
 
 ## Education
 
@@ -112,3 +122,23 @@ Coursework in stochastic processes, information theory, machine learning, and de
 **Soochow University · 2018.09 – 2022.06**
 
 GPA 3.7 (ranked 3rd of 35). Completed a minor in Law and was awarded an LL.B. Outstanding Bachelor's Thesis (2022); Zhujingwen Scholarship and Hehe Scholarship (2019).
+
+## Publications
+
+1. First author, *Remote Sensing* (SCI Q2): A New and Tested Ionospheric TEC Prediction Method Based on SegED-ConvLSTM
+2. Fourth author, *Space Weather* (SCI Q2): A GIVE Prediction Method in SBAS Based on GAT-TCN
+3. Fourth author, *MLNLP* (EI): Perception Method of Abnormal Events in Rail Transit Based on Multi-source Point Cloud Information
+
+## Skills
+
+**Programming Languages** — Python, C, Java, TypeScript, MATLAB
+
+**AI / Deep Learning** — PyTorch, TensorFlow, machine learning, deep learning, spatiotemporal data mining
+
+**LLM Applications & Agents** — RAG, embeddings, Milvus, hybrid retrieval, vector clustering, function calling, MCP, SSE streaming
+
+**LLM Fine-tuning & Evaluation** — Qwen2.5-7B, QLoRA, DPO, LawBench, vLLM
+
+**Data Processing & Perception** — Point cloud processing, spatiotemporal clustering (ST-DBSCAN), ConvLSTM family, OCR & image processing
+
+**Tooling & Engineering** — Git, Linux, Docker, FastAPI, React, pytest
