@@ -17,7 +17,7 @@ const work = exp.filter((e) => e.data.kind === 'work').sort((a, b) => a.data.ord
 const awards = exp.filter((e) => e.data.kind === 'award').sort((a, b) => a.data.order - b.data.order);
 const skills = exp.filter((e) => e.data.kind === 'skill').sort((a, b) => a.data.order - b.data.order);
 const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).filter((e) => e.data.kind === 'indie').sort((a, b) => a.data.order - b.data.order);
 
 const contact = [
   profile.email,
@@ -60,6 +60,28 @@ const contact = [
       </section>
 
       <section>
+        <h2 class="section-title">{t['cv.projects']}</h2>
+        {projects.map((e) => (
+          <article class="entry">
+            <div class="entry-head">
+              <h3>{zh ? e.data.title : e.data.titleEn}</h3>
+              <span class="period">{e.data.period}</span>
+            </div>
+            <p class="meta">{zh ? e.data.scope : e.data.scopeEn}</p>
+            <p class="entry-tagline">{zh ? e.data.tagline : e.data.taglineEn}</p>
+            <ul>
+              {(zh ? e.data.highlights : e.data.highlightsEn).map((h) => <li>{h}</li>)}
+            </ul>
+            {e.data.stack.length > 0 && (
+              <p class="stack">
+                {zh ? '技术栈：' : 'Stack: '}{e.data.stack.join(' · ')}
+              </p>
+            )}
+          </article>
+        ))}
+      </section>
+
+      <section>
         <h2 class="section-title">{t['cv.work']}</h2>
         {work.map((e) => (
           <article class="entry">
@@ -93,18 +115,6 @@ const contact = [
             <p class="meta">
               {zh ? e.data.org : e.data.orgEn} · {zh ? e.data.role : e.data.roleEn}
             </p>
-            <ul>
-              {(zh ? e.data.highlights : e.data.highlightsEn).map((h) => <li>{h}</li>)}
-            </ul>
-          </article>
-        ))}
-        {projects.map((e) => (
-          <article class="entry">
-            <div class="entry-head">
-              <h3>{zh ? e.data.title : e.data.titleEn}</h3>
-              <span class="period">{e.data.period}</span>
-            </div>
-            <p class="meta">{zh ? e.data.scope : e.data.scopeEn}</p>
             <ul>
               {(zh ? e.data.highlights : e.data.highlightsEn).map((h) => <li>{h}</li>)}
             </ul>

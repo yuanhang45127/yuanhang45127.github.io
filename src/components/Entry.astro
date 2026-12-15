@@ -3,12 +3,13 @@ interface Props {
   title: string;
   period?: string;
   meta?: string;
+  tagline?: string;
   highlights?: string[];
   detail?: string;
   stack?: string[];
   stackLabel?: string;
 }
-const { title, period, meta, highlights = [], detail, stack = [], stackLabel } = Astro.props;
+const { title, period, meta, tagline, highlights = [], detail, stack = [], stackLabel } = Astro.props;
 ---
 
 <div class="entry">
@@ -17,6 +18,7 @@ const { title, period, meta, highlights = [], detail, stack = [], stackLabel } =
     {period && <span class="period">{period}</span>}
   </div>
   {meta && <p class="meta">{meta}</p>}
+  {tagline && <p class="entry-tagline">{tagline}</p>}
   {detail && <p class="detail">{detail}</p>}
   {highlights.length > 0 && (
     <ul>

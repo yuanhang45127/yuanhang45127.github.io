@@ -20,13 +20,13 @@ const work = exp.filter((e) => e.data.kind === 'work').sort((a, b) => a.data.ord
 const awards = exp.filter((e) => e.data.kind === 'award').sort((a, b) => a.data.order - b.data.order);
 const skills = exp.filter((e) => e.data.kind === 'skill').sort((a, b) => a.data.order - b.data.order);
 const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).filter((e) => e.data.kind === 'indie').sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base
   lang={lang}
   title={zh ? `简历 · ${profile.nameZh}` : `CV · ${profile.nameEn}`}
-  description={zh ? '刘远航的在线简历：教育背景、工作经历、科研与项目经历、竞赛获奖与技能。' : 'CV of Yuanhang Liu: education, experience, research, awards, and skills.'}
+  description={zh ? '刘远航的在线简历：教育背景、项目经历、工作经历、科研经历、竞赛获奖与技能。' : 'CV of Yuanhang Liu: education, projects, experience, research, awards, and skills.'}
   active="cv"
   {alternatePath}
 >
@@ -50,6 +50,19 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         />
       ))}
 
+      <h2 class="section-label">{t['cv.projects']}</h2>
+      {projects.map((e) => (
+        <Entry
+          title={zh ? e.data.title : e.data.titleEn}
+          period={e.data.period}
+          meta={zh ? e.data.scope : e.data.scopeEn}
+          tagline={zh ? e.data.tagline : e.data.taglineEn}
+          highlights={zh ? e.data.highlights : e.data.highlightsEn}
+          stack={e.data.stack}
+          stackLabel={zh ? '技术栈' : 'Stack'}
+        />
+      ))}
+
       <h2 class="section-label">{t['cv.work']}</h2>
       {work.map((e) => (
         <Entry
@@ -68,14 +81,6 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           title={zh ? e.data.title : e.data.titleEn}
           period={e.data.period}
           meta={`${zh ? e.data.org : e.data.orgEn} · ${zh ? e.data.role : e.data.roleEn}`}
-          highlights={zh ? e.data.highlights : e.data.highlightsEn}
-        />
-      ))}
-      {projects.map((e) => (
-        <Entry
-          title={zh ? e.data.title : e.data.titleEn}
-          period={e.data.period}
-          meta={zh ? e.data.scope : e.data.scopeEn}
           highlights={zh ? e.data.highlights : e.data.highlightsEn}
         />
       ))}
