@@ -7,7 +7,7 @@ scopeEn: Embedded full-stack · firmware / PCB / Android remote / market researc
 tagline: 光伏清洗机器人 STM32F407 主控：FreeRTOS 固件、宿主机单测体系、自研 PCB 与配套调研
 taglineEn: STM32F407 controller for a PV-cleaning robot — FreeRTOS firmware, host-side unit tests, in-house PCB, and market research
 stack: ['STM32F407VET6', 'FreeRTOS', 'C11', 'SBUS', 'PID', 'MPU6050 / INA219', 'KiCad', 'Android']
-order: 4
+order: 5
 highlights:
   - 分层架构铁律：app / drivers 仅依赖 hal_api.h，所有触碰 STM32 HAL 的代码隔离于 bsp/
   - 宿主机单元测试体系（gcc 直接构建）：SBUS 解析、协议 CRC、PID 收敛与限幅、防跌落表决、MPU6050/INA219 换算等 383 checks 全过（-Wall -Wextra -Werror）

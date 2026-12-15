@@ -20,6 +20,7 @@ const work = exp.filter((e) => e.data.kind === 'work').sort((a, b) => a.data.ord
 const awards = exp.filter((e) => e.data.kind === 'award').sort((a, b) => a.data.order - b.data.order);
 const skills = exp.filter((e) => e.data.kind === 'skill').sort((a, b) => a.data.order - b.data.order);
 const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base
@@ -67,6 +68,14 @@ const research = (await getCollection('research')).sort((a, b) => a.data.order -
           title={zh ? e.data.title : e.data.titleEn}
           period={e.data.period}
           meta={`${zh ? e.data.org : e.data.orgEn} · ${zh ? e.data.role : e.data.roleEn}`}
+          highlights={zh ? e.data.highlights : e.data.highlightsEn}
+        />
+      ))}
+      {projects.map((e) => (
+        <Entry
+          title={zh ? e.data.title : e.data.titleEn}
+          period={e.data.period}
+          meta={zh ? e.data.scope : e.data.scopeEn}
           highlights={zh ? e.data.highlights : e.data.highlightsEn}
         />
       ))}

@@ -1,0 +1,144 @@
+/* ===== 简历 PDF 打印样式（A4） ===== */
+
+@page {
+  size: A4;
+  margin: 13mm 13mm 14mm;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+  color: #1a1a1a;
+  font-family: 'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.48;
+}
+
+.resume {
+  max-width: 190mm;
+  margin: 0 auto;
+}
+
+.resume-head {
+  border-bottom: 2px solid #1a3a6b;
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+}
+
+.name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5mm;
+}
+
+.resume-head h1 {
+  margin: 0;
+  color: #1a3a6b;
+  font-family: 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  font-size: 22pt;
+  line-height: 1.2;
+}
+
+.alt-name {
+  color: #5a5a5a;
+  font-family: 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  font-size: 11pt;
+}
+
+.tagline {
+  margin: 3px 0 1px;
+  color: #1a3a6b;
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+
+.contact {
+  margin: 0;
+  color: #5a5a5a;
+  font-size: 8.8pt;
+}
+
+.resume section {
+  margin-top: 4px;
+}
+
+.section-title {
+  margin: 11px 0 3px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #b9c3d3;
+  color: #1a3a6b;
+  font-family: 'Noto Serif CJK SC', 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  font-size: 11.5pt;
+  letter-spacing: 0.04em;
+  break-after: avoid;
+}
+
+.entry {
+  padding: 5px 0 6px;
+  border-bottom: 1px solid #e3e3e0;
+  break-inside: avoid;
+}
+
+.entry:last-child {
+  border-bottom: none;
+}
+
+.entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.entry-head h3 {
+  margin: 0;
+  font-size: 10.4pt;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.period {
+  color: #5a5a5a;
+  font-size: 8.8pt;
+  white-space: nowrap;
+}
+
+.meta {
+  margin: 1px 0 0;
+  color: #1a3a6b;
+  font-size: 8.8pt;
+}
+
+.stack,
+.detail {
+  margin: 1px 0 0;
+  color: #5a5a5a;
+  font-size: 8.7pt;
+}
+
+.entry ul {
+  margin: 3px 0 0;
+  padding-left: 14px;
+}
+
+.entry li {
+  margin: 1px 0;
+}
+
+.entry li::marker {
+  color: #1a3a6b;
+}
+
+.skills p {
+  margin: 3px 0;
+}
+
+.skill-label {
+  font-weight: 700;
+}

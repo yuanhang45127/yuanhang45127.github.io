@@ -8,7 +8,7 @@ tagline: 每天早上 3 篇 arXiv 精读：大模型 × AI for Law，含中文�
 taglineEn: Three curated arXiv papers every morning (LLMs × AI for Law), with Chinese summaries and discussion prompts
 stack: ['arXiv', '每日自动更新', '中文精读', '邮件订阅', 'RSS']
 link: https://paper.obsidianlyh.top
-order: 2
+order: 3
 highlights:
   - 每天早上 3 篇 arXiv 精读，聚焦大模型与 AI for Law 两个方向
   - 每篇含中文摘要、核心主张与「可聊点」：3 个可以直接拿去和同行讨论的问题

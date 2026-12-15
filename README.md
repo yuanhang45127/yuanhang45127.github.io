@@ -24,6 +24,17 @@ npm run build    # 产物在 dist/
 
 改完 `git push`，GitHub Actions 自动构建部署，约 1 分钟上线。
 
+## 简历 PDF 自动生成
+
+`resume-zh.pdf` / `resume-en.pdf` 不再手工维护：`npm run build` 在 `astro build` 之后运行
+`scripts/build-resumes.mjs`，用无头 Chrome 打开 `/cv/print/`、`/en/cv/print/` 两个打印页
+（内容与简历页共用 `src/content/` 数据），自动产出中英文 PDF 到 `dist/`（并复制一份到
+`public/` 供本地 dev 预览，已加入 `.gitignore`）。改内容后重新 build 即可同步 PDF。
+
+- 打印版式：`src/components/pages/CvPrint.astro` + `src/styles/resume-print.css`
+- 需要本机有 Chrome / Chromium；找不到时可设环境变量 `CHROME_PATH=/path/to/chrome`
+- CI（`ubuntu-latest`）使用系统 Chrome；若缺少中文字体，构建脚本会自动 `apt-get install fonts-noto-cjk`
+
 ## 部署
 
 一次 `git push`，GitHub Actions 自动部署到**两处**（见 `.github/workflows/deploy.yml`）：

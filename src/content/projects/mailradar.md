@@ -8,7 +8,7 @@ tagline: '邮件自动化与信息监控 Agent：IMAP 增量同步、草稿箱�
 taglineEn: 'A self-hosted email automation and information-watch agent: incremental IMAP sync, draft management, headless LLM radar, and multi-channel notifications'
 stack: ['Python 3.9', 'IMAP', 'UID Checkpoint', 'systemd', 'Headless LLM', 'ntfy', 'OpenClaw WeChat', 'MIT']
 link: https://github.com/yuanhang45127/Email-Agent
-order: 1
+order: 2
 highlights:
   - '人机协同流水线：把同步、归档、状态回写、草稿、通知拆成可重跑的流水线；草稿只追加到 IMAP 草稿箱，发送始终由人工完成，破坏性操作默认 dry-run'
   - '增量与幂等：基于 UID 断点 + UIDVALIDITY 校验实现增量同步，UIDVALIDITY 变化自动全量重扫；本地 Markdown 草稿按（主题, 收件人）去重后 APPEND，重复运行不产生重复草稿'

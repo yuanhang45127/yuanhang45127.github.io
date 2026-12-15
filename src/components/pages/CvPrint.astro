@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import { profile } from '../../config';
+import { ui, type Lang } from '../../i18n/ui';
+import '../../styles/resume-print.css';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const zh = lang === 'zh';
+
+const exp = await getCollection('experience');
+const education = exp.filter((e) => e.data.kind === 'education').sort((a, b) => a.data.order - b.data.order);
+const work = exp.filter((e) => e.data.kind === 'work').sort((a, b) => a.data.order - b.data.order);
+const awards = exp.filter((e) => e.data.kind === 'award').sort((a, b) => a.data.order - b.data.order);
+const skills = exp.filter((e) => e.data.kind === 'skill').sort((a, b) => a.data.order - b.data.order);
+const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const contact = [
+  profile.email,
+  zh ? profile.locationZh : profile.locationEn,
+  `github.com/${profile.githubUsername}`,
+  'me.obsidianlyh.top',
+].join(' · ');
+---
+
+<!doctype html>
+<html lang={zh ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{zh ? `${profile.nameZh} - 简历` : `${profile.nameEn} - CV`}</title>
+  </head>
+  <body>
+    <main class="resume">
+      <header class="resume-head">
+        <div class="name-row">
+          <h1>{zh ? profile.nameZh : profile.nameEn}</h1>
+          <span class="alt-name">{zh ? profile.nameEn : profile.nameZh}</span>
+        </div>
+        <p class="tagline">{zh ? profile.taglineZh : profile.taglineEn}</p>
+        <p class="contact">{contact}</p>
+      </header>
+
+      <section>
+        <h2 class="section-title">{t['cv.education']}</h2>
+        {education.map((e) => (
+          <article class="entry">
+            <div class="entry-head">
+              <h3>{zh ? e.data.title : e.data.titleEn}</h3>
+              {e.data.period && <span class="period">{e.data.period}</span>}
+            </div>
+            {e.data.org && <p class="meta">{zh ? e.data.org : e.data.orgEn}</p>}
+            {e.data.detail && <p class="detail">{zh ? e.data.detail : e.data.detailEn}</p>}
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2 class="section-title">{t['cv.work']}</h2>
+        {work.map((e) => (
+          <article class="entry">
+            <div class="entry-head">
+              <h3>{zh ? e.data.title : e.data.titleEn}</h3>
+              {e.data.period && <span class="period">{e.data.period}</span>}
+            </div>
+            {e.data.org && <p class="meta">{zh ? e.data.org : e.data.orgEn}</p>}
+            {e.data.stack.length > 0 && (
+              <p class="stack">
+                {zh ? '技术栈：' : 'Stack: '}{e.data.stack.join(' · ')}
+              </p>
+            )}
+            {(zh ? e.data.highlights : e.data.highlightsEn).length > 0 && (
+              <ul>
+                {(zh ? e.data.highlights : e.data.highlightsEn).map((h) => <li>{h}</li>)}
+              </ul>
+            )}
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2 class="section-title">{t['cv.research']}</h2>
+        {research.map((e) => (
+          <article class="entry">
+            <div class="entry-head">
+              <h3>{zh ? e.data.title : e.data.titleEn}</h3>
+              <span class="period">{e.data.period}</span>
+            </div>
+            <p class="meta">
+              {zh ? e.data.org : e.data.orgEn} · {zh ? e.data.role : e.data.roleEn}
+            </p>
+            <ul>
+              {(zh ? e.data.highlights : e.data.highlightsEn).map((h) => <li>{h}</li>)}
+            </ul>
+          </article>
+        ))}
+        {projects.map((e) => (
+          <article class="entry">
+            <div class="entry-head">
+              <h3>{zh ? e.data.title : e.data.titleEn}</h3>
+              <span class="period">{e.data.period}</span>
+            </div>
+            <p class="meta">{zh ? e.data.scope : e.data.scopeEn}</p>
+            <ul>
+              {(zh ? e.data.highlights : e.data.highlightsEn).map((h) => <li>{h}</li>)}
+            </ul>
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2 class="section-title">{t['cv.awards']}</h2>
+        {awards.map((e) => (
+          <article class="entry">
+            <div class="entry-head">
+              <h3>{zh ? e.data.title : e.data.titleEn}</h3>
+              {e.data.period && <span class="period">{e.data.period}</span>}
+            </div>
+            {e.data.detail && <p class="detail">{zh ? e.data.detail : e.data.detailEn}</p>}
+            {(zh ? e.data.highlights : e.data.highlightsEn).length > 0 && (
+              <ul>
+                {(zh ? e.data.highlights : e.data.highlightsEn).map((h) => <li>{h}</li>)}
+              </ul>
+            )}
+          </article>
+        ))}
+      </section>
+
+      <section class="skills">
+        <h2 class="section-title">{t['cv.skills']}</h2>
+        {skills.map((e) => (
+          <p>
+            <span class="skill-label">{zh ? e.data.title : e.data.titleEn}</span>
+            {' — '}
+            {(zh ? e.data.highlights : e.data.highlightsEn).join(zh ? '、' : ', ')}
+          </p>
+        ))}
+      </section>
+    </main>
+  </body>
+</html>
