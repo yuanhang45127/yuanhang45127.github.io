@@ -39,10 +39,10 @@ focus:
 - **Agent 工具层**：与 Provider 无关的 JSON 工具调用协议（解析、校验、执行、回填）；笔记 CRUD、全文检索、图谱、出题判分、arXiv / Zotero 等 70 个工具，5 个 MCP Server（stdio + JSON-RPC）对外暴露。
 - **数据与交付**：多用户隔离、PBKDF2、HttpOnly Cookie、PDF/EPUB 导入；160+ 项 pytest；Docker Compose 一键部署。
 
-**MailRadar｜独立开发 · 开源自托管 · MIT｜2026.10 – 至今｜github.com/yuanhang45127/Email-Agent**
+**MailRadar｜智能邮件跟进与信息监控 Agent｜独立开发 · 开源 MIT｜2026.10 – 至今｜github.com/yuanhang45127/Email-Agent**
 
-- **邮件自动化与监控 Agent**：IMAP 增量同步（UID 断点 + UIDVALIDITY 校验）、草稿箱管理、无头 LLM 雷达与 ntfy / OpenClaw 微信通知；systemd timer 驱动、内容哈希去重；零依赖标准库 Web 控制台。
-- **人机协同与幂等**：同步、归档、状态回写、草稿、通知拆成可重跑流水线；草稿只追加到 IMAP 草稿箱、发送由人工完成，破坏性操作默认 dry-run；本地 Markdown 草稿按（主题, 收件人）去重后 APPEND；核心逻辑有单元测试。
+- **自动化邮件跟进**：面向求职投递、学术联络等多联系人场景，自动关联邮件与联系人、归档往来邮件、更新联络进度，支持批量草稿管理与人工审核发送。
+- **主动式信息监控**：基于 LLM Agent 定时监控重要邮件及外部公告，筛选目标信息、生成摘要并推送至微信；基于 Python + IMAP 实现增量同步与去重，支持 Web 管理及自托管部署。
 
 **Paper Atlas · 论文日报｜独立开发 · 每日自动更新｜2026.11 – 至今｜paper.obsidianlyh.top**
 
