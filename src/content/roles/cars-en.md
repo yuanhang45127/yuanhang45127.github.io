@@ -1,45 +1,49 @@
 ---
-label: 'Computer Vision / Autonomous Driving'
-title: 'Perception Engineer | LiDAR, Image Recognition and Spatiotemporal Modeling'
-summary: 'I hold a master’s in Information and Communication Engineering from the University of Chinese Academy of Sciences. My projects include pedestrian recognition in LiDAR point clouds, screenshot OCR and pattern recognition. My first-author research in Remote Sensing led to a forecasting model deployed at the China Meteorological Administration.'
+label: 'Autonomous Driving / Reinforcement Learning and AI Infrastructure'
+title: 'Perception Engineer | Reinforcement Learning and AI Infrastructure'
+summary: 'I hold a master’s in Information and Communication Engineering from the University of Chinese Academy of Sciences. I have worked on model integrations, spatiotemporal data and LiDAR perception, and tried introductory reinforcement learning experiments. I am interested in RL infrastructure for end-to-end driving, especially collecting simulation data, evaluating policies and post-training driving foundation models.'
 focus:
-  - 'LiDAR / PointNet'
-  - 'Image processing / OCR'
-  - 'ConvLSTM'
-  - 'Robot sensing and control'
+  - 'Career focus · RL Infra'
+  - 'Data and model evaluation'
+  - 'Model APIs and tool calling'
+  - 'LiDAR perception'
 ---
 
-## Perception and modeling projects
+## Data and model infrastructure
 
-**Rail transit event detection | Outstanding undergraduate thesis | Nov 2021 – Jun 2022**
+**NoteLink | Model integrations and tool execution | Independent project | Oct 2026 – Present**
 
-- Preprocessed solid-state LiDAR point clouds in MATLAB and identified moving objects by differencing voxel centers.
-- Combined human shape features and PointNet to identify people, then extracted bounding boxes and skeletons to classify behavior. Fourth author of the related MLNLP paper.
+- Normalized streaming responses from OpenAI-compatible APIs, Anthropic and Gemini into server-sent events. Supported model switching, background generation, call logging and user data isolation.
+- Designed a JSON tool protocol with argument validation, allowlisted execution and result feedback. Built five Python MCP servers with about 70 tools, wrote over 160 pytest tests and supported deployment with Docker Compose.
 
-**PinDou | Screenshot OCR and pattern recognition | Sep 2026 – Present**
+**Ionospheric forecasting | Dataset preparation, training and evaluation | Sep 2022 – Jun 2024**
 
-- Located text regions in order screenshots using connected components and combined OCR results by voting across thresholds.
-- Detected pattern grids, matched each cell to a palette by Lab color distance and counted beads by color. Integrated the pipeline with web and WeChat clients using Flask and SQLite.
+- Collected, cleaned, aligned and quality-checked space environment data from multiple sources. Modeled global total electron content (TEC) maps with latitude-specific encoders and ConvLSTM.
+- With the same SegED-ConvLSTM architecture, six inputs instead of one reduced RMSE from 3.10 to 2.97 TECU and MAE from 1.67 to 1.35 TECU (19.2%). The China Meteorological Administration deployed the model. [First-author paper in Remote Sensing](https://doi.org/10.3390/rs17050885)
 
-**Ionospheric total electron content forecasting | Sep 2022 – Jun 2024**
+## Driving perception and robot control
 
-- Aligned observations from multiple sources and modeled global TEC maps with latitude-specific encoders and ConvLSTM.
-- With the same SegED-ConvLSTM architecture, six inputs instead of one reduced RMSE from 3.10 to 2.97 TECU (4.2%) and MAE from 1.67 to 1.35 TECU (19.2%). [First-author paper, Table 3](https://doi.org/10.3390/rs17050885)
+**LiDAR perception | Soochow University**
 
-**PV-Ctrl | Solar panel cleaning robot | Sep 2026 – Present**
+- **Cooperative perception (Oct 2019 – Jun 2021)** Led a student project on vehicle–infrastructure cooperation for autonomous driving. Wrote the proposal and explored LiDAR perception methods.
+- **Pedestrian recognition (Nov 2021 – Jun 2022)** Used MATLAB and voxel-center differencing to extract moving objects from solid-state LiDAR data. Identified pedestrians with shape features and PointNet and classified behavior using bounding boxes and skeletons. Outstanding undergraduate thesis and fourth author of the related MLNLP paper.
 
-- Developed six-channel ultrasonic ranging and voting logic for edge detection and staged stopping on STM32F407 with FreeRTOS. Designed a 10 ms incremental PID speed loop using wheel encoders.
-- Passed 383 host checks covering ranging, sensor conversion and PID behavior. Board bring-up and full robot integration are pending.
+**PV-Ctrl | Robot control and automated verification | Independent project | Sep 2026 – Present**
+
+- Designed a dual-wheel PID speed loop and six-channel ultrasonic edge detection with staged stopping on STM32 and FreeRTOS. Decoupled control logic from hardware interfaces. All 383 host checks passed, including ranging and PID tests. Full robot integration is pending.
+
+**PinDou | Image recognition and data extraction | Independent project | Sep 2026 – Present**
+
+- Combined connected components and voting across thresholds for order screenshot OCR. Detected grids and matched cells to a palette in Lab color space to calculate bead counts by color.
 
 ## Work experience
 
 **Software Engineer | 28th Research Institute of CETC, Nanjing | Jul 2025 – Present**
 
-- Developed Java/Spring modules for internal systems and implemented document embedding, Milvus hybrid retrieval and tool integration for enterprise question answering.
+- Built document embedding, Milvus hybrid retrieval and context assembly for an enterprise assistant. Integrated business tools through function calling and MCP and developed Java/Spring modules for internal systems.
 
 ## Education and skills
 
 - **University of Chinese Academy of Sciences** — MS, Information and Communication Engineering, 2022–2025
 - **Soochow University** — Rail Transit Signaling and Control, ranked 3/35, 2018–2022
-- **Tools** — Python, MATLAB, C, Java, PyTorch, TensorFlow, Linux, Git, Docker
-- **Awards** — Provincial first prizes in the National Undergraduate Electronics Design Contest and Lanqiao Cup electronics competition. CET-6 score of 542.
+- **Tools** — Python, PyTorch, TensorFlow, C, Java, MATLAB, Linux, Git, Docker, pytest
