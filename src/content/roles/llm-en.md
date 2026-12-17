@@ -24,7 +24,7 @@ focus:
 
 ## Projects
 
-### Legal-domain LLM Adaptation (ongoing)
+### 1. Legal-domain LLM Adaptation (ongoing)
 
 **Solo project · in progress · 2026.12 – 至今**
 
@@ -37,7 +37,7 @@ focus:
 
 **Stack**: Qwen2.5-7B · QLoRA · DPO · LawBench · vLLM
 
-### NoteLink — AI Learning & Note-Taking System
+### 2. NoteLink — AI Learning & Note-Taking System
 
 **Solo project · self-hosted · AGPL-3.0 · github.com/lorry776/NoteLinked → · 2026.10 – 至今**
 
@@ -51,7 +51,7 @@ focus:
 
 **Stack**: FastAPI · SSE · OpenAI / Anthropic / Gemini · React 18 · TypeScript · Vite · MCP · Docker · pytest
 
-### MailRadar — Self-hosted Email Automation Agent
+### 3. MailRadar — Self-hosted Email Automation Agent
 
 **Solo project · open source · self-hosted with systemd timers · github.com/yuanhang45127/Email-Agent → · 2026.10 – 至今**
 
@@ -64,7 +64,7 @@ focus:
 
 **Stack**: Python 3.9 · IMAP · UID Checkpoint · systemd · Headless LLM · ntfy · OpenClaw WeChat · MIT
 
-### Paper Atlas — Daily arXiv Digest
+### 4. Paper Atlas — Daily arXiv Digest
 
 **Solo project · auto-updated daily · self-hosted · paper.obsidianlyh.top → · 2026.11 – 至今**
 
@@ -77,7 +77,7 @@ focus:
 
 **Stack**: arXiv · 每日自动更新 · 中文精读 · 邮件订阅 · RSS
 
-### PinDou — Perler Bead Inventory & Artwork Toolkit
+### 5. PinDou — Perler Bead Inventory & Artwork Toolkit
 
 **Solo side project · 2026.09 – 至今**
 

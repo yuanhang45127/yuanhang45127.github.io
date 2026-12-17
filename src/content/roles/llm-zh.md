@@ -26,13 +26,13 @@ focus:
 
 ## 项目经历
 
-**法律垂域大模型适配｜个人项目（进行中）｜2026.12 – 至今**
+**1. 法律垂域大模型适配｜个人项目（进行中）｜2026.12 – 至今**
 
 - 基于 Qwen2.5-7B 的指令微调、偏好对齐与评测闭环：正在构建 3–5 万条法律指令数据（裁判文书摘要、法条问答、类案匹配），公开数据集为底座，大模型批量生成 + 人工抽检校验。
 - QLoRA 指令微调，规划 DPO 偏好对齐（“严谨引法条 vs 幻觉编法条”偏好对，β 与数据量消融）；评测 harness 覆盖 LawBench 子集 + 类案检索 Recall@10 + 引用忠实性校验（规则校验 + LLM-as-judge 双轨）。
 - 目标：vLLM + 量化部署为 OpenAI 兼容 API，接入 NoteLink 完成闭环；训练脚本、评测代码与 LoRA adapter 开源。
 
-**墨链 NoteLink｜独立开发 · 开源自托管 · AGPL-3.0｜2026.10 – 至今｜github.com/lorry776/NoteLinked**
+**2. 墨链 NoteLink｜独立开发 · 开源自托管 · AGPL-3.0｜2026.10 – 至今｜github.com/lorry776/NoteLinked**
 
 - **文献阅读与知识图谱**：支持 arXiv 检索、Zotero 同步与 PDF 转 Markdown 笔记；划选术语即可由 AI 结合原文生成概念页，概念自动双链并在知识图谱中展示引用关系。
 - **个性化出题与备考**：勾选笔记、概念等资料，通过对话指定题型与难度；选择题自动判分，简答题由大模型评阅并给出逐题解析，按考点清单的掌握情况计算覆盖度。
@@ -40,16 +40,16 @@ focus:
 - **MCP 集成**：用 Python 标准库实现 5 个 MCP Server、约 70 个工具，Cursor / Claude Desktop 等客户端可直接读写笔记库、查询图谱、检索论文、出卷判分。
 - **多模型接入与工程交付**：将 OpenAI 兼容、Anthropic、Gemini 三类流式协议统一为单一 SSE，支持模型切换、后台生成任务与调用日志、多用户数据隔离；160+ 项 pytest，Docker Compose 一键部署。
 
-**MailRadar｜智能邮件跟进与信息监控 Agent｜独立开发 · 开源 MIT｜2026.10 – 至今｜github.com/yuanhang45127/Email-Agent**
+**3. MailRadar｜智能邮件跟进与信息监控 Agent｜独立开发 · 开源 MIT｜2026.10 – 至今｜github.com/yuanhang45127/Email-Agent**
 
 - **自动化邮件跟进**：面向求职投递、学术联络等多联系人场景，自动关联邮件与联系人、归档往来邮件、更新联络进度，支持批量草稿管理与人工审核发送。
 - **主动式信息监控**：基于 LLM Agent 定时监控重要邮件及外部公告，筛选目标信息、生成摘要并推送至微信；基于 Python + IMAP 实现增量同步与去重，支持 Web 管理及自托管部署。
 
-**Paper Atlas · 论文日报｜独立开发 · 每日自动更新｜2026.11 – 至今｜paper.obsidianlyh.top**
+**4. Paper Atlas · 论文日报｜独立开发 · 每日自动更新｜2026.11 – 至今｜paper.obsidianlyh.top**
 
 - 每天早上 3 篇 arXiv 精读（大模型 × AI for Law）：中文摘要、核心主张与 3 个「可聊点」；邮件订阅每日 7:30 前送达，支持 RSS。
 
-**拼豆统计 PinDou｜独立开发｜2026.09 – 至今**
+**5. 拼豆统计 PinDou｜独立开发｜2026.09 – 至今**
 
 - 微信小程序 + Flask / SQLite；淘宝订单截图 OCR（连通域定位 + 多阈值投票）、图纸网格检测 + Lab 色差逐格匹配。
 
