@@ -14,22 +14,23 @@ npm run build    # 产物在 dist/
 
 ## 更新内容（最常用）
 
-- **两个岗位页和对应 PDF**各自使用一份独立文稿，互不引用、互不影响：
+- **三个岗位页和对应 PDF**各自使用一份独立文稿，互不引用、互不影响：
   - 大模型应用 / 算法数据：`src/content/roles/llm-zh.md`（中文页和 PDF） / `llm-en.md`（英文页）
   - 嵌入式 / 机器人：`src/content/roles/embedded-zh.md` / `embedded-en.md`
+  - 图像识别 / 自动驾驶感知：`src/content/roles/cars-zh.md` / `cars-en.md`，下载文件为 `public/roles/resume-cars.pdf`，更新文稿时同步替换单页 PDF。
 - 每份岗位文稿顶部是 `label`、`title`、`summary`、`focus`，下面是 Markdown 正文。同一个项目在两个岗位下可以写不同长度和措辞；改一份不会改变另一个岗位。
 - 首页、科研、工作、项目和通用简历共用内容集中在 `src/site-copy.ts`（`profile`、`homeCards`、`ui`、`experience`、`projects`、`research`），导航与按钮等界面文字也在其中的 `ui`。
 - 编辑完成后提交到 `main`，GitHub Actions 自动构建部署。
 
 ## 岗位页（`/roles/<key>/`，前台不显示入口）
 
-- 两个独立网址：`/roles/llm/`（大模型应用 / 算法数据）、`/roles/embedded/`（嵌入式 / 机器人），英文对应 `/en/roles/<key>/`；前台不放岗位切换入口，直接访问对应网址即可。旧 `/roles/algo/` 自动跳转到合并后的 `/roles/llm/`。
+- 三个独立网址：`/roles/llm/`（大模型应用 / 算法数据）、`/roles/embedded/`（嵌入式 / 机器人）、`/roles/cars/`（感知算法），英文对应 `/en/roles/<key>/`；前台不放岗位切换入口，直接访问对应网址即可。旧 `/roles/algo/` 自动跳转到合并后的 `/roles/llm/`。
 - 正文和页面顶部文字全部来自 `src/content/roles/<key>-zh.md` 或 `<key>-en.md`，不再从共享经历库按标签拼接。
-- 中文岗位 PDF（`dist/roles/resume-<key>.pdf`）在构建时由对应中文文稿经 `/roles/print/<key>/` 打印页自动生成，无需手工上传。
+- llm 和 embedded 的中文岗位 PDF（`dist/roles/resume-<key>.pdf`）在构建时由对应中文文稿经 `/roles/print/<key>/` 打印页自动生成，无需手工上传。
 
 ## 简历 PDF 自动生成
 
-`resume-zh.pdf` / `resume-en.pdf` 以及两个岗位 PDF 都不再手工维护：`npm run build` 在 `astro build` 之后运行
+`resume-zh.pdf` / `resume-en.pdf` 以及 llm 和 embedded 两个岗位 PDF 都不再手工维护：`npm run build` 在 `astro build` 之后运行
 `scripts/build-resumes.mjs`，用无头 Chrome 打开 `/cv/print/`、`/en/cv/print/` 和 `/roles/print/<key>/` 打印页
 （通用简历与简历页共用 `src/site-copy.ts`，岗位简历读取各自的 `src/content/roles/<key>-zh.md`），自动产出 PDF 到 `dist/`（并复制一份到
 `public/` 供本地 dev 预览，已加入 `.gitignore`）。改内容后重新 build 即可同步 PDF。

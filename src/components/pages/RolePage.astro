@@ -38,7 +38,7 @@ const info = resume.data;
         {info.focus.map((f) => <span class="pill">{f}</span>)}
       </div>
       <div class="cv-actions role-actions">
-        <a class="btn primary" href={`${base}roles/resume-${role}.pdf`}>{t['roles.download']}</a>
+        <a class="btn primary" href={`${base}roles/resume-${role}.pdf`} download={role === 'cars' ? '刘远航-感知算法工程师.pdf' : undefined}>{t['roles.download']}</a>
         <a class="btn ghost" href={`${base}${prefix}cv/`}>{t['roles.fullCv']}</a>
       </div>
       <div class="role-body">

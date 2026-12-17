@@ -5,3 +5,4 @@ dist/
 HANDOFF.md
 public/resume-*.pdf
 public/roles/resume-*.pdf
+!public/roles/resume-cars.pdf
