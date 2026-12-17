@@ -461,7 +461,7 @@ export const projects = {
       "Docker",
       "pytest"
     ],
-    "link": "https://github.com/lorry776/NoteLinked",
+    "link": "https://github.com/yuanhang45127/NoteLinked",
     "order": 1,
     "highlights": [
       "模型接入层：抽象 OpenAI 兼容、Anthropic、Gemini 三类流式协议，统一为单一 SSE 输出；支持多 Provider 配置、模型切换、调用日志与后台任务断线重放",

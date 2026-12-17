@@ -32,7 +32,7 @@ focus:
 - QLoRA 指令微调，规划 DPO 偏好对齐（“严谨引法条 vs 幻觉编法条”偏好对，β 与数据量消融）；评测 harness 覆盖 LawBench 子集 + 类案检索 Recall@10 + 引用忠实性校验（规则校验 + LLM-as-judge 双轨）。
 - 目标：vLLM + 量化部署为 OpenAI 兼容 API，接入 NoteLink 完成闭环；训练脚本、评测代码与 LoRA adapter 开源。
 
-**2. 墨链 NoteLink｜独立开发 · 开源自托管 · AGPL-3.0｜2026.10 – 至今｜github.com/lorry776/NoteLinked**
+**2. 墨链 NoteLink｜独立开发 · 开源自托管 · AGPL-3.0｜2026.10 – 至今｜github.com/yuanhang45127/NoteLinked**
 
 - **文献阅读与知识图谱**：支持 arXiv 检索、Zotero 同步与 PDF 转 Markdown 笔记；划选术语即可由 AI 结合原文生成概念页，概念自动双链并在知识图谱中展示引用关系。
 - **个性化出题与备考**：勾选笔记、概念等资料，通过对话指定题型与难度；选择题自动判分，简答题由大模型评阅并给出逐题解析，按考点清单的掌握情况计算覆盖度。

@@ -39,7 +39,7 @@ focus:
 
 ### 2. NoteLink — AI Learning & Note-Taking System
 
-**Solo project · self-hosted · AGPL-3.0 · github.com/lorry776/NoteLinked → · 2026.10 – 至今**
+**Solo project · self-hosted · AGPL-3.0 · github.com/yuanhang45127/NoteLinked → · 2026.10 – 至今**
 
 > A Markdown-first AI learning and note-taking system: literature reading, knowledge graph, personalized exam prep, and ~70 MCP tools
 
