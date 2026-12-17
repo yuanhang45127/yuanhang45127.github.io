@@ -37,16 +37,17 @@ focus:
 
 **Stack**: Qwen2.5-7B · QLoRA · DPO · LawBench · vLLM
 
-### NoteLink — Open-source AI Knowledge Base
+### NoteLink — AI Learning & Note-Taking System
 
-**Solo project · open source · self-hosted (AGPL-3.0) · github.com/lorry776/NoteLinked → · 2026.10 – 至今**
+**Solo project · self-hosted · AGPL-3.0 · github.com/lorry776/NoteLinked → · 2026.10 – 至今**
 
-> An AI note system built on plain Markdown: multi-provider streaming chat, knowledge graph, exam prep, and 70 MCP tools
+> A Markdown-first AI learning and note-taking system: literature reading, knowledge graph, personalized exam prep, and ~70 MCP tools
 
-- Model access layer: abstracted the streaming protocols of OpenAI-compatible, Anthropic, and Gemini APIs behind one SSE endpoint, with multi-provider configuration, model switching, call logs, and replayable background tasks
-- Agent tooling: designed a provider-agnostic JSON tool-calling protocol with parsing, argument validation, execution, and result injection; shipped 70 built-in tools (notes CRUD, full-text search, backlinks, exams, arXiv/Zotero) exposed through 5 MCP servers over stdio + JSON-RPC
-- Data and auth: Markdown as the single source of truth, multi-user isolation, PBKDF2 password hashing, HttpOnly cookie sessions, PDF/EPUB import, and a backlink graph; 160+ pytest cases cover auth, isolation, streaming, and sync
-- Delivery: one-command Docker Compose deployment plus nginx/HTTPS docs; ~18k lines of code, open source under AGPL-3.0
+- Literature reading and knowledge graph: arXiv search, Zotero sync, and PDF-to-Markdown import; selecting a term lets AI generate a concept page grounded in the source, auto-link it, and show its references in the knowledge graph
+- Personalized practice: select notes and concept pages as source material, then specify question types and difficulty in chat; multiple-choice questions are auto-graded, short-answer questions are reviewed by an LLM with per-question explanations, and coverage is computed from the user's marked mastery of exam points
+- Agent tool calling: designed a model-agnostic JSON tool-calling protocol (parsing, argument validation, allow-listed execution, result injection); the assistant can search notes across turns, read a note by section, and write generated summaries back to notes
+- MCP integration: implemented 5 MCP servers and ~70 tools using only the Python standard library, letting clients such as Cursor and Claude Desktop read and write the note vault, query the graph, search papers, and generate and grade exams
+- Multi-model access and delivery: unified OpenAI-compatible, Anthropic, and Gemini streaming protocols behind one SSE endpoint, with model switching, background generation jobs, call logs, and multi-user data isolation; 160+ pytest tests and Docker Compose deployment
 
 **Stack**: FastAPI · SSE · OpenAI / Anthropic / Gemini · React 18 · TypeScript · Vite · MCP · Docker · pytest
 

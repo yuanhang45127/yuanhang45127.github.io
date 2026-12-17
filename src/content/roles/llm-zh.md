@@ -34,10 +34,11 @@ focus:
 
 **墨链 NoteLink｜独立开发 · 开源自托管 · AGPL-3.0｜2026.10 – 至今｜github.com/lorry776/NoteLinked**
 
-- 以 Markdown 为唯一数据源的 AI 笔记系统：多模型流式对话、知识图谱与 70 个 MCP 工具；约 1.8 万行代码。
-- **模型接入层**：抽象 OpenAI 兼容、Anthropic、Gemini 三类流式协议为单一 SSE；多 Provider 配置、模型切换、调用日志与断线重放。
-- **Agent 工具层**：与 Provider 无关的 JSON 工具调用协议（解析、校验、执行、回填）；笔记 CRUD、全文检索、图谱、出题判分、arXiv / Zotero 等 70 个工具，5 个 MCP Server（stdio + JSON-RPC）对外暴露。
-- **数据与交付**：多用户隔离、PBKDF2、HttpOnly Cookie、PDF/EPUB 导入；160+ 项 pytest；Docker Compose 一键部署。
+- **文献阅读与知识图谱**：支持 arXiv 检索、Zotero 同步与 PDF 转 Markdown 笔记；划选术语即可由 AI 结合原文生成概念页，概念自动双链并在知识图谱中展示引用关系。
+- **个性化出题与备考**：勾选笔记、概念等资料，通过对话指定题型与难度；选择题自动判分，简答题由大模型评阅并给出逐题解析，按考点清单的掌握情况计算覆盖度。
+- **Agent 工具调用**：设计与模型无关的 JSON 工具调用协议（解析、参数校验、白名单执行、结果回填），对话助手可多轮检索笔记、按章节读取原文、把生成内容写回笔记。
+- **MCP 集成**：用 Python 标准库实现 5 个 MCP Server、约 70 个工具，Cursor / Claude Desktop 等客户端可直接读写笔记库、查询图谱、检索论文、出卷判分。
+- **多模型接入与工程交付**：将 OpenAI 兼容、Anthropic、Gemini 三类流式协议统一为单一 SSE，支持模型切换、后台生成任务与调用日志、多用户数据隔离；160+ 项 pytest，Docker Compose 一键部署。
 
 **MailRadar｜智能邮件跟进与信息监控 Agent｜独立开发 · 开源 MIT｜2026.10 – 至今｜github.com/yuanhang45127/Email-Agent**
 
