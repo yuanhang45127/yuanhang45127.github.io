@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { profile } from '../../config';
-import { homeCards } from '../../site-copy';
+import { homeSections } from '../../site-copy';
 import { ui, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -11,49 +11,57 @@ interface Props {
 const { lang, alternatePath } = Astro.props;
 const t = ui[lang];
 const base = import.meta.env.BASE_URL;
-const prefix = lang === 'en' ? 'en/' : '';
 const zh = lang === 'zh';
-const name = lang === 'zh' ? profile.nameZh : profile.nameEn;
-const otherName = lang === 'zh' ? profile.nameEn : profile.nameZh;
-
-const cards = homeCards[lang];
+const prefix = zh ? '' : 'en/';
+const name = zh ? profile.nameZh : profile.nameEn;
+const tagline = zh ? profile.homeTaglineZh : profile.homeTaglineEn;
+const bio = zh ? profile.bioZh : profile.bioEn;
 ---
 
-<Base
-  lang={lang}
-  title={`${name} · ${lang === 'zh' ? profile.taglineZh : profile.taglineEn}`}
-  description={lang === 'zh' ? profile.bioZh : profile.bioEn}
-  active="home"
-  {alternatePath}
->
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1>{name}</h1>
-        <p class="en-name">{otherName}</p>
-        <p class="tagline">{lang === 'zh' ? profile.taglineZh : profile.taglineEn}</p>
-        <p class="bio">{lang === 'zh' ? profile.bioZh : profile.bioEn}</p>
-        <div class="actions">
-          <a class="btn primary" href={`${base}${prefix}cv/`}>{t['home.resume']}</a>
-          <a class="btn ghost" href={`${base}resume-${lang}.pdf`}>{t['home.cvDownload']}</a>
-        </div>
+<Base lang={lang} title={`${name} · ${tagline}`} description={bio} active="home" {alternatePath}>
+  <main class="page role-page">
+    <div class="container">
+      <p class="role-eyebrow">{name} · {zh ? profile.locationZh : profile.locationEn}</p>
+      <h1 class="page-title">{tagline}</h1>
+      <p class="page-desc">{bio}</p>
+      <div class="pills role-focus">
+        {profile.homeFocus[lang].map((skill) => <span class="pill">{skill}</span>)}
       </div>
-    </section>
-    <section class="container triptych">
-      {cards.map((c) => (
-        <a class="card" href={`${base}${prefix}${c.href}`}>
-          <h3>{c.title}</h3>
-          <p>{c.desc}</p>
-          <span class="go">{c.go}</span>
-        </a>
-      ))}
-    </section>
-    <section class="container">
-      <p class="awards-strip">
-        <strong>{t['home.awardsTitle']}</strong>
-        {t['home.awardsSummary']}
-        <a href={`${base}${prefix}cv/`}>{t['home.awardsLink']}</a>
-      </p>
-    </section>
+      <div class="cv-actions role-actions">
+        <a class="btn primary" download href={`${base}resume-${lang}.pdf`}>{t['home.cvDownload']}</a>
+        <a class="btn ghost" href={`${base}${prefix}cv/`}>{t['roles.fullCv']}</a>
+      </div>
+      <div class="role-body">
+        {homeSections[lang].map((section) => (
+          <section>
+            <h2>{section.title}</h2>
+            {section.items.map(([title, detail]) => (
+              <article>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </article>
+            ))}
+            <a class="more" href={`${base}${prefix}${section.href}`}>{section.go} →</a>
+          </section>
+        ))}
+        <h2>{t['cv.education']}</h2>
+        <ul>
+          {profile.homeEducation[lang].map((degree) => <li>{degree}</li>)}
+          <li>{t['home.awardsSummary']}</li>
+        </ul>
+      </div>
+    </div>
   </main>
 </Base>
+
+<style>
+  .page-title { text-wrap: balance; }
+  .page-desc { margin-bottom: 18px; }
+  .more { display: inline-block; margin-top: 4px; font-size: 14px; }
+  .role-body p { text-align: start; }
+  @media (max-width: 600px) {
+    .page-title { font-size: 25px; }
+    .btn { padding-inline: 12px; }
+    .role-actions { gap: 8px; }
+  }
+</style>

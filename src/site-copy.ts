@@ -18,24 +18,51 @@ export const profile = {
   phone: '18013007316',
   taglineZh: '算法 · 时空数据挖掘 · 独立开发者',
   taglineEn: 'Algorithms · Spatiotemporal Data Mining · Indie Hacker',
+  homeTaglineZh: '大模型应用 · 嵌入式与机器人 · 感知算法',
+  homeTaglineEn: 'LLM applications · Robotics · Perception',
   bioZh:
-    '国科大硕士（信息与通信工程），现于某研究所从事软件开发与大模型应用研发，方向为 RAG、Agent 与工具调用；独立开发开源 AI 知识库 NoteLink 与邮件自动化 Agent MailRadar。硕士期间的多特征融合电离层时空预测模型部署于中国气象局业务系统。',
+    '我在南京的一家研究所做软件开发，负责企业知识问答系统中的文档检索和工具接入。工作之外，我开发了知识库 NoteLink 和邮件助手 MailRadar，也在为光伏清洗机器人设计主控板和固件。',
   bioEn:
-    'M.Sc. in Information & Communication Engineering (UCAS). Currently a software engineer at a research institute in Nanjing, working on LLM application engineering — RAG, agents, and tool calling. I build NoteLink (an open-source AI knowledge base) and MailRadar (an email automation agent) on the side. My master’s research on multi-feature ionospheric forecasting was deployed into operational use at the China Meteorological Administration.',
+    'I work at a research institute in Nanjing, where I build document retrieval and tool integrations for an enterprise AI assistant. Outside work, I built NoteLink and MailRadar and now design firmware and a controller board for a solar panel cleaning robot.',
+  homeFocus: {
+    zh: ['RAG 与工具调用', 'STM32 / FreeRTOS', '激光雷达点云', '图像识别与时空建模'],
+    en: ['RAG & tool calling', 'STM32 / FreeRTOS', 'LiDAR', 'Computer vision & forecasting'],
+  },
+  homeEducation: {
+    zh: ['中国科学院大学 · 信息与通信工程硕士（保研） · 2022.09 – 2025.06', '苏州大学 · 轨道交通信号与控制本科（专业排名 3/35） · 2018.09 – 2022.06'],
+    en: ['University of Chinese Academy of Sciences · MS in Information and Communication Engineering · 2022–2025', 'Soochow University · Rail Transit Signaling and Control · Ranked 3/35 · 2018–2022'],
+  },
 };
 
-// 首页三张导览卡
-export const homeCards = {
+export const homeSections = {
   zh: [
-      { href: 'research/', title: '科研', desc: '电离层时空预测模型部署于中国气象局业务系统；点云感知毕业论文获 EI 收录。', go: '查看科研经历 →' },
-      { href: 'work/', title: '工作', desc: '某研究所软件开发：Java / Spring 后端；RAG（Embedding + Milvus + 混合检索）；Agent 工具调用（Function Calling / MCP）。', go: '查看工作经历 →' },
-      { href: 'projects/', title: '独立项目', desc: '墨链 NoteLink（开源 AI 知识库，70 个 MCP 工具）、MailRadar 邮件自动化 Agent、Paper Atlas 论文日报、PinDou 与光伏清洗机器人固件。', go: '查看独立项目 →' },
-    ],
+    { title: '工作经历', href: 'work/', go: '查看工作经历与技能', items: [
+      ['软件开发工程师｜南京某研究所｜2025.07 – 至今', '用 Java 和 Spring 开发内部信息系统。在企业知识问答系统中，负责文档向量化和 Milvus 混合检索，将相关段落提供给模型，并通过 Function Calling 和 MCP 接入业务工具。'],
+    ] },
+    { title: '代表项目', href: 'projects/', go: '查看全部项目', items: [
+      ['墨链 NoteLink｜AI 知识库', '让助手在一次任务中检索笔记、阅读论文章节，再把整理结果写回笔记。用 Python 实现了 5 个 MCP 服务，提供约 70 个工具，编写了 160 余项自动化测试。'],
+      ['PV-Ctrl｜光伏清洗机器人', '独立设计 STM32 主控固件和双层电路板。用双轮编码器反馈调节转速，结合六路超声波测距判断光伏板边缘。383 项宿主机检查已通过，主控板已输出打样文件，整机联调待验证。'],
+      ['PinDou｜订单与图纸识别', '通过连通域定位和多阈值投票识别订单截图。对拼豆图纸逐格匹配色号，按 Lab 色差找到对应颜色，汇总每种颜色的用量。'],
+    ] },
+    { title: '科研经历', href: 'research/', go: '查看科研经历与论文', items: [
+      ['电离层时空预测｜硕士课题', '按纬度分区建模，融合空间环境参数预测全球电离层总电子含量。在相同的 SegED-ConvLSTM 架构下，六特征模型较单特征模型的平均绝对误差降低 19.2%。成果以第一作者发表于 Remote Sensing，模型已在中国气象局业务系统运行。'],
+      ['轨道交通异常事件感知｜本科优秀毕业论文', '从固态激光雷达点云中提取动态目标，结合人体特征与 PointNet 识别行人，再利用包围框和骨架判断行为模式。相关论文发表于 MLNLP（第四作者，EI 收录）。'],
+    ] },
+  ],
   en: [
-      { href: 'research/', title: 'Research', desc: 'Ionospheric forecasting deployed at the China Meteorological Administration; EI-indexed LiDAR perception thesis.', go: 'Research →' },
-      { href: 'work/', title: 'Work', desc: 'Software engineering at a research institute: Java / Spring backends; RAG with embeddings, Milvus, and hybrid retrieval; agent tool calling with Function Calling and MCP.', go: 'Work →' },
-      { href: 'projects/', title: 'Side Projects', desc: 'NoteLink (open-source AI knowledge base with 70 MCP tools), MailRadar (email automation agent), Paper Atlas, PinDou, and PV-cleaning robot firmware.', go: 'Projects →' },
-    ],
+    { title: 'Experience', href: 'work/', go: 'Experience and skills', items: [
+      ['Software Engineer · Research institute in Nanjing · Jul 2025 – Present', 'I develop internal systems in Java and Spring. For an enterprise assistant, I use embeddings and Milvus hybrid search to retrieve relevant passages and connect business tools through function calling and MCP.'],
+    ] },
+    { title: 'Selected projects', href: 'projects/', go: 'All projects', items: [
+      ['NoteLink · AI knowledge base', 'The assistant searches notes, reads paper sections and writes findings back to a notebook in one task. I built five Python MCP servers with about 70 tools and wrote over 160 automated tests.'],
+      ['PV-Ctrl · Solar panel cleaning robot', 'I designed STM32 firmware and a two-layer controller board. The firmware uses encoder feedback for wheel speed control and six ultrasonic sensors for edge detection. All 383 host checks passed. Fabrication files are ready. Full robot integration is pending.'],
+      ['PinDou · Screenshot and pattern recognition', 'I combined connected components and voting across thresholds for order OCR. For bead patterns, I detected grid cells and matched colors in Lab space to count beads by shade.'],
+    ] },
+    { title: 'Research', href: 'research/', go: 'Research and publications', items: [
+      ['Ionospheric forecasting · Master’s research', 'I modeled global electron content by latitude band. With the same SegED-ConvLSTM architecture, six features reduced mean absolute error by 19.2% compared with one. I published the work as first author in Remote Sensing. The China Meteorological Administration deployed the model.'],
+      ['Rail transit perception · Outstanding undergraduate thesis', 'I extracted moving objects from solid-state LiDAR point clouds, identified pedestrians with shape features and PointNet, and classified behavior using bounding boxes and skeletons. I was fourth author on the related EI-indexed MLNLP paper.'],
+    ] },
+  ],
 };
 
 // 各页顶部简介、导航、栏目标题、按钮及页脚

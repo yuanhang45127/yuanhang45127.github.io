@@ -19,7 +19,7 @@ npm run build    # 产物在 dist/
   - 嵌入式 / 机器人：`src/content/roles/embedded-zh.md` / `embedded-en.md`
   - 图像识别 / 自动驾驶感知：`src/content/roles/cars-zh.md` / `cars-en.md`，下载文件为 `public/roles/resume-cars.pdf`，更新文稿时同步替换单页 PDF。
 - 每份岗位文稿顶部是 `label`、`title`、`summary`、`focus`，下面是 Markdown 正文。同一个项目在两个岗位下可以写不同长度和措辞；改一份不会改变另一个岗位。
-- 首页、科研、工作、项目和通用简历共用内容集中在 `src/site-copy.ts`（`profile`、`homeCards`、`ui`、`experience`、`projects`、`research`），导航与按钮等界面文字也在其中的 `ui`。
+- 首页、科研、工作、项目和通用简历共用内容集中在 `src/site-copy.ts`（`profile`、`homeSections`、`ui`、`experience`、`projects`、`research`），导航与按钮等界面文字也在其中的 `ui`。
 - 编辑完成后提交到 `main`，GitHub Actions 自动构建部署。
 
 ## 岗位页（`/roles/<key>/`，前台不显示入口）
