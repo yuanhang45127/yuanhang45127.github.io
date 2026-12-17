@@ -9,6 +9,14 @@ focus:
   - 'SCI 第一作者'
 ---
 
+## 专业技能
+
+- **大模型应用**　提示词工程、RAG、Embedding、Milvus 向量检索、混合检索、向量聚类
+- **Agent 开发**　Function Calling、MCP、多轮工具调用、多模型 API 接入、SSE 流式响应
+- **模型微调与评测**　了解 SFT、LoRA／QLoRA 和 DPO 原理，参与法律指令数据构建与评测方案设计，熟悉 Recall@K 等检索指标。
+- **编程与工程化**　Python、Java、TypeScript、PyTorch、FastAPI、Spring、React、Docker、Linux、Git
+- **英语能力**　CET-6 542 分，具备英文技术文档及学术论文读写能力。
+
 ## 工作经历
 
 **中国电子科技集团公司第二十八研究所（南京）｜软件开发工程师｜2025.07 – 至今**
@@ -29,6 +37,10 @@ focus:
 - **增量同步**　按 IMAP UID 保存同步进度，检测到 UIDVALIDITY 变化时重新全量扫描。将往来邮件关联到联系人，自动归档并更新跟进状态。
 - **重复执行与人工审核**　按主题和收件人对 Markdown 草稿去重，再写入 IMAP 草稿箱供人工审核发送。通过 systemd 定时运行信息监控任务，用大模型筛选公告、生成摘要并推送通知。
 
+**Paper Atlas｜论文日报｜2026.11 – 至今**　[访问日报](https://paper.obsidianlyh.top)
+
+- 每日发布 3 篇大模型与法律 AI 论文解读，支持邮件订阅和 RSS。
+
 **法律大模型适配｜数据构建与评测设计阶段｜2026.12 – 至今**
 
 - 基于公开数据集整理裁判文书摘要、法条问答和类案匹配样本，结合模型生成与人工抽检构建指令数据。计划用 QLoRA 微调 Qwen2.5-7B，分别评估法律问答、类案检索 Recall@10 和法条引用准确性。
@@ -39,9 +51,7 @@ focus:
 
 - 整合多源空间环境数据，构建按纬度分区编码的 SegED-ConvLSTM。与同架构单特征版本相比，六特征版本的 RMSE 从 3.10 降至 2.97 TECU（降低 4.2%），MAE 从 1.67 降至 1.35 TECU（降低 19.2%）。成果发表于 Remote Sensing，模型已部署于中国气象局业务系统。
 
-## 教育与技能
+## 教育背景
 
 - **中国科学院大学**　信息与通信工程硕士（保研）｜2022.09 – 2025.06
 - **苏州大学**　轨道交通信号与控制本科（专业排名 3/35）｜2018.09 – 2022.06　另获法学学士学位
-- **开发工具**　Python、Java、TypeScript、FastAPI、Spring、React、PyTorch、Docker、Linux、Git
-- **英语与作品**　CET-6 542 分　[Paper Atlas 论文日报](https://paper.obsidianlyh.top) 每日发布 3 篇大模型与法律 AI 论文解读，支持邮件订阅和 RSS。

@@ -88,3 +88,7 @@ h1 {
 }
 .resume-body ol { break-inside: avoid; }
 .resume-body > :last-child { margin-bottom: 0; }
+
+[data-role="llm"] .resume-body { line-height: 1.36; }
+[data-role="llm"] .resume-body h2 { margin: 6pt 0 3pt; }
+[data-role="llm"] .resume-body li { margin-bottom: 1pt; }
