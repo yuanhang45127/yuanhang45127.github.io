@@ -18,7 +18,7 @@ focus:
 
 ## 独立项目
 
-**墨链 NoteLink｜AI 知识管理与学习平台｜2026.10 – 至今**
+**墨链 NoteLink｜AI 知识管理与学习平台｜2026.10 – 至今**　[GitHub 仓库](https://github.com/yuanhang45127/NoteLinked)
 
 - **多轮工具调用**　设计跨模型的 JSON 工具调用协议，负责解析请求、校验参数、执行白名单内的工具并回填结果。助手可在同一轮任务中检索笔记、按章节读取论文原文，再将整理结果写回笔记。
 - **MCP 集成**　用 Python 标准库实现 5 个 MCP Server，提供约 70 个工具，供 Cursor、Claude Desktop 等客户端检索论文、查询知识图谱和读写笔记。
